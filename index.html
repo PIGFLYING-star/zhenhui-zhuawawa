@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>抓娃娃机 · Claw Machine</title>
+    <title>抓网管机 · Claw Machine</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         :root {
@@ -464,12 +464,12 @@
     </style>
 </head>
 <body>
-    <div class="page-watermark">©臻辉班 | 抓娃娃机 · 快乐出品</div>
+    <div class="page-watermark">©臻辉班 | 抓网管机 · 快乐出品</div>
     <div class="bg-blob blob-1"></div>
     <div class="bg-blob blob-2"></div>
     <div class="bg-blob blob-3"></div>
 
-    <div class="hint-text" id="hintText">按住 ◀ ▶ 移动爪爪 · 对准娃娃按「抓」</div>
+    <div class="hint-text" id="hintText">按住 ◀ ▶ 移动爪爪 · 对准网管按「抓」</div>
 
     <button class="sound-toggle" id="soundToggle" title="开启/关闭音效">
         <svg class="sound-on" viewBox="0 0 24 24">
@@ -490,7 +490,7 @@
                     <span class="light-dot"></span><span class="light-dot"></span>
                 </div>
                 <div class="sign">
-                    <div class="cn">抓娃娃机</div>
+                    <div class="cn">抓网管机</div>
                     <div class="en">CLAW MACHINE</div>
                 </div>
                 <div class="led-display" id="led">READY · 欢迎光临</div>
@@ -547,7 +547,7 @@
             </div>
             <div class="progress-track"><div class="progress-fill" id="collectProgress"></div></div>
             <div class="shelf" id="shelf"><div class="empty-tip">一个都没有抓到，快点去搞一下～</div></div>
-            <div class="full-badge" id="fullBadge">🎉 全收集达成！全世界最会爪娃娃之人是你！ 🎉</div>
+            <div class="full-badge" id="fullBadge">🎉 全收集达成！全世界最会爪网管之人是你！ 🎉</div>
             <button class="card-btn" id="cardBtn">📸 保存战利品卡</button>
         </div>
     </div>
@@ -557,14 +557,14 @@
         // 数据配置
         // ============================================
         const PRIZES = [
-            { id: 1, emoji: '🐱', name: '橘猫',    rarity: 'common',   x: 0.10, y: 0.85 },
-            { id: 2, emoji: '🐰', name: '小白兔',  rarity: 'common',   x: 0.31, y: 0.85 },
-            { id: 3, emoji: '🐻', name: '小熊',    rarity: 'common',   x: 0.52, y: 0.85 },
-            { id: 4, emoji: '🦆', name: '小黄鸭',  rarity: 'uncommon', x: 0.72, y: 0.85 },
-            { id: 5, emoji: '🐧', name: '小企鹅',  rarity: 'rare',     x: 0.14, y: 0.70 },
-            { id: 6, emoji: '🦖', name: '小恐龙',  rarity: 'rare',     x: 0.37, y: 0.70 },
-            { id: 7, emoji: '🦊', name: '小狐狸',  rarity: 'uncommon', x: 0.60, y: 0.70 },
-            { id: 8, emoji: '🌟', name: '星星精灵', rarity: 'legendary', x: 0.84, y: 0.70 }
+            { id: 1, emoji: '🐱', name: '正常网管',    rarity: 'common',   x: 0.10, y: 0.85 },
+            { id: 2, emoji: '🐰', name: '红温网管',  rarity: 'common',   x: 0.31, y: 0.85 },
+            { id: 3, emoji: '🐻', name: '中毒网管',    rarity: 'common',   x: 0.52, y: 0.85 },
+            { id: 4, emoji: '🦆', name: '霓虹网管',  rarity: 'uncommon', x: 0.72, y: 0.85 },
+            { id: 5, emoji: '🐧', name: '粉韵网管',  rarity: 'rare',     x: 0.14, y: 0.70 },
+            { id: 6, emoji: '🦖', name: '虚的网管',  rarity: 'rare',     x: 0.37, y: 0.70 },
+            { id: 7, emoji: '🦊', name: '酸的网管',  rarity: 'uncommon', x: 0.60, y: 0.70 },
+            { id: 8, emoji: '🌟', name: '蓝精灵网管', rarity: 'legendary', x: 0.84, y: 0.70 }
         ];
         // 娃娃图片：把你的 PNG 放进 prizes/ 文件夹，命名为 prize-1.png ~ prize-8.png
         // 注意：用文件路径时，战利品卡下载需通过 HTTP 服务器打开（如 python3 -m http.server）
@@ -840,7 +840,7 @@
                 setTimeout(() => coinSlot.classList.remove('shake-anim'), 420);
                 updateCoins();
                 setLed('投币成功 · +3 币，继续夹！');
-                flashHint('趁网管不在，偷偷补3枚币给你 🪙');
+                flashHint('趁网管在上班，偷偷补3枚币给你 🪙');
             } else {
                 Sfx.click().catch(() => {});
                 setLed('已有硬币，直接开夹！');
@@ -868,8 +868,8 @@
         function checkRestock() {
             const allCaught = PRIZES.every(p => p.caught);
             if (allCaught && !restockTimer) {
-                restockEndTime = Date.now() + 30000;
-                setLed('全部抓空！30秒后自动补仓…', true);
+                restockEndTime = Date.now() + 15000;
+                setLed('全部抓空！15秒后自动补仓…', true);
                 restockTimer = setInterval(() => {
                     const remain = Math.max(0, Math.ceil((restockEndTime - Date.now()) / 1000));
                     setLed(`补仓倒计时 ${remain}s…`, true);
@@ -888,8 +888,8 @@
             caseEl.classList.remove('restock-flash');
             void caseEl.offsetWidth;
             caseEl.classList.add('restock-flash');
-            setLed('补仓完成！娃娃已上架，继续夹～');
-            flashHint('✨ 30秒到，娃娃机已自动补仓！');
+            setLed('补仓完成！网管已上架，继续夹～');
+            flashHint('✨ 15秒到，娃娃机已自动补仓！');
         }
 
         // ============================================
@@ -1023,7 +1023,7 @@
 
         function successText() {
             const n = caughtTypes.size, total = PRIZES.length;
-            return n >= total ? '全收集达成！你太强啦！' : `已夹到 ${n}/${total} 种娃娃，继续加油！`;
+            return n >= total ? '全收集达成！你太强啦！' : `已夹到 ${n}/${total} 种网管，继续加油！`;
         }
 
         // ============================================
@@ -1059,7 +1059,7 @@
             const ids = Object.keys(caught);
             shelf.innerHTML = '';
             if (!ids.length) {
-                shelf.innerHTML = '<div class="empty-tip">还没有夹到娃娃，快去试试吧～</div>';
+                shelf.innerHTML = '<div class="empty-tip">还没有夹到网管，快去试试吧～</div>';
             } else {
                 ids.forEach(id => {
                     const p = PRIZE_MAP[id];
@@ -1151,7 +1151,7 @@
             ctx.textAlign = 'center';
             ctx.fillStyle = '#c2423a';
             ctx.font = '800 40px "PingFang SC","Microsoft YaHei",sans-serif';
-            ctx.fillText('抓娃娃机 · 战利品图鉴', W / 2, 148);
+            ctx.fillText('抓网管机 · 战利品图鉴', W / 2, 148);
 
             ctx.strokeStyle = 'rgba(224,87,75,.4)';
             ctx.lineWidth = 2;
@@ -1167,7 +1167,7 @@
             if (!ids.length) {
                 ctx.fillStyle = '#b0a090';
                 ctx.font = '26px "PingFang SC",sans-serif';
-                ctx.fillText('还没有夹到娃娃，快去试试吧～', W / 2, 480);
+                ctx.fillText('还没有夹到网管，快去搞一下', W / 2, 480);
             } else {
                 const cols = 4, boxW = (W - 120) / cols;
                 const startY = 280;
@@ -1209,17 +1209,17 @@
             if (n >= total) {
                 ctx.fillStyle = '#f2b53d';
                 ctx.font = '800 30px "PingFang SC",sans-serif';
-                ctx.fillText('🎉 全收集达成！夹娃娃之王！', W / 2, H - 120);
+                ctx.fillText('🎉 全收集达成！全世界最会夹网管之人！', W / 2, H - 120);
             }
 
             ctx.fillStyle = 'rgba(160,138,120,.7)';
             ctx.font = '18px "PingFang SC",sans-serif';
-            ctx.fillText('Made with ❤ 抓娃娃机 · 快乐出品', W / 2, H - 70);
+            ctx.fillText('Made with ❤ 抓网管机 · 快乐出品', W / 2, H - 70);
 
             const dataUrl = canvas.toDataURL('image/png');
             const a = document.createElement('a');
             a.href = dataUrl;
-            a.download = `抓娃娃机战利品卡_${dateStr}.png`;
+            a.download = `抓网管机战利品卡_${dateStr}.png`;
             document.body.appendChild(a);
             a.click();
             a.remove();
@@ -1255,7 +1255,7 @@
 
         grabBtn.addEventListener('click', () => { if (!busy) grab(); });
 
-        setTimeout(() => { flashHint('按住 ◀ ▶ 移动爪子 · 对准娃娃按「抓」', 3200); }, 900);
+        setTimeout(() => { flashHint('按住 ◀ ▶ 移动爪爪 · 对准网管按「抓」', 3200); }, 900);
         setLed('READY · 欢迎光临');
     </script>
 </body>
