@@ -957,7 +957,7 @@
                 setTimeout(() => coinSlot.classList.remove('shake-anim'), 420);
                 updateCoins();
                 setLed('投币成功 · +3 币，继续夹！');
-                flashHint('趁网管营业，偷偷补3枚币给你 🪙');
+                flashHint('趁网管在下面营业，偷偷补3枚币给你 🪙');
             } else {
                 Sfx.click().catch(() => {});
                 setLed('已有硬币，直接开夹！');
@@ -1372,7 +1372,7 @@
 
         grabBtn.addEventListener('click', () => { if (!busy) grab(); });
 
-        setTimeout(() => { flashHint('按住 ◀ ▶ 移动爪爪 · 对准网管按「抓」', 3200); }, 900);
+        setTimeout(() => { flashHint('拖动摇杆移动爪爪 · 对准网管按「抓」', 3200); }, 900);
         setLed('READY · 欢迎光临');
     </script>
 </body>
