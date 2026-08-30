@@ -309,15 +309,86 @@
         @keyframes slotShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 
         .ctrl-btns { flex: 1; display: flex; justify-content: center; align-items: center; gap: 12px; }
-        .move-btn {
-            width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer;
-            background: linear-gradient(180deg, #35a69c 0%, #2a8c83 100%);
-            color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 5px 0 var(--teal-dark), 0 8px 14px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.35);
-            transition: all .1s ease; touch-action: none; user-select: none;
+        .joystick {
+            position: relative; width: 82px; height: 82px; border-radius: 50%;
+            touch-action: none; user-select: none; cursor: pointer; flex-shrink: 0;
         }
-        .move-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--teal-dark), 0 2px 6px rgba(0,0,0,.18); }
-        .move-btn:disabled { opacity: .5; }
+        /* 外圈金属环 —— 枪灰色金属质感 */
+        .joystick-ring {
+            position: absolute; inset: 0; border-radius: 50%;
+            background: linear-gradient(160deg, #b8b8c0 0%, #8a8a94 25%, #5e5e68 55%, #42424c 80%, #6a6a74 100%);
+            box-shadow:
+                0 4px 10px rgba(0,0,0,.35),
+                0 1px 2px rgba(0,0,0,.3),
+                inset 0 2px 3px rgba(255,255,255,.5),
+                inset 0 -2px 4px rgba(0,0,0,.35);
+        }
+        .joystick-ring::after {
+            content: ""; position: absolute; inset: 3px; border-radius: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,.12), transparent 40%);
+            pointer-events: none;
+        }
+        /* 内凹底盘 —— 深色凹陷，营造深度 */
+        .joystick-well {
+            position: absolute; top: 50%; left: 50%; width: 52px; height: 52px;
+            border-radius: 50%; transform: translate(-50%, -50%);
+            background: radial-gradient(circle at 50% 40%, #3a3a42 0%, #22222a 50%, #14141a 100%);
+            box-shadow:
+                inset 0 4px 10px rgba(0,0,0,.8),
+                inset 0 -1px 2px rgba(255,255,255,.06),
+                0 1px 0 rgba(255,255,255,.15);
+        }
+        /* 左右方向引导槽 */
+        .joystick-well::before {
+            content: ""; position: absolute; top: 50%; left: -6px; right: -6px; height: 3px;
+            transform: translateY(-50%); border-radius: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.08) 20%, rgba(255,255,255,.12) 50%, rgba(255,255,255,.08) 80%, transparent);
+        }
+        /* 杆身 —— 金属圆柱，随球头移动 */
+        .joystick-shaft {
+            position: absolute; top: 62%; left: 50%; width: 11px; height: 20px;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(90deg, #3a3a42 0%, #7a7a84 25%, #b0b0b8 50%, #7a7a84 75%, #3a3a42 100%);
+            border-radius: 3px;
+            box-shadow: 0 2px 4px rgba(0,0,0,.4), inset 0 1px 1px rgba(255,255,255,.3);
+            transition: transform .28s cubic-bezier(.34,1.56,.64,1);
+            pointer-events: none; z-index: 2;
+        }
+        .joystick-shaft::after {
+            content: ""; position: absolute; bottom: -3px; left: 50%; transform: translateX(-50%);
+            width: 18px; height: 6px; border-radius: 50%;
+            background: radial-gradient(ellipse, rgba(0,0,0,.5), transparent 70%);
+        }
+        /* 球形握把 —— 青色球头，强立体感 */
+        .joystick-knob {
+            position: absolute; top: 40%; left: 50%; width: 38px; height: 38px; border-radius: 50%;
+            background: radial-gradient(circle at 32% 28%, #6fe0d5 0%, #3db5aa 30%, #2a8c83 65%, #1e6b64 100%);
+            box-shadow:
+                0 5px 0 #1a5a54,
+                0 8px 14px rgba(0,0,0,.4),
+                inset 0 2px 3px rgba(255,255,255,.5),
+                inset 0 -3px 6px rgba(0,0,0,.2);
+            transform: translate(-50%, -50%);
+            transition: transform .28s cubic-bezier(.34,1.56,.64,1);
+            pointer-events: none; z-index: 3;
+        }
+        /* 球头高光 */
+        .joystick-knob::before {
+            content: ""; position: absolute; top: 18%; left: 22%; width: 35%; height: 25%;
+            background: radial-gradient(ellipse, rgba(255,255,255,.75), rgba(255,255,255,.15) 60%, transparent 80%);
+            border-radius: 50%;
+        }
+        /* 球头底部反光 */
+        .joystick-knob::after {
+            content: ""; position: absolute; bottom: 12%; left: 30%; width: 40%; height: 18%;
+            background: radial-gradient(ellipse, rgba(255,255,255,.15), transparent 70%);
+            border-radius: 50%;
+        }
+        .joystick.dragging .joystick-knob,
+        .joystick.dragging .joystick-shaft { transition: none; }
+        .joystick.disabled { opacity: .5; pointer-events: none; }
+        .joystick.disabled .joystick-knob,
+        .joystick.disabled .joystick-shaft { transition: transform .28s cubic-bezier(.34,1.56,.64,1); }
         .grab-btn {
             width: 82px; height: 82px; border-radius: 50%; border: none; cursor: pointer;
             background: radial-gradient(circle at 35% 30%, #ff7a6b 0%, #e0574b 55%, #c2423a 100%);
@@ -469,7 +540,7 @@
     <div class="bg-blob blob-2"></div>
     <div class="bg-blob blob-3"></div>
 
-    <div class="hint-text" id="hintText">按住 ◀ ▶ 移动爪爪 · 对准网管按「抓」</div>
+    <div class="hint-text" id="hintText">拖动摇杆移动爪爪 · 对准网管按「抓」</div>
 
     <button class="sound-toggle" id="soundToggle" title="开启/关闭音效">
         <svg class="sound-on" viewBox="0 0 24 24">
@@ -532,9 +603,13 @@
                         </div>
                     </div>
                     <div class="ctrl-btns">
-                        <button class="move-btn" id="moveLeft" aria-label="左移">◀</button>
+                        <div class="joystick" id="joystick" aria-label="左右移动摇杆">
+                            <div class="joystick-ring"></div>
+                            <div class="joystick-well"></div>
+                            <div class="joystick-shaft" id="joystickShaft"></div>
+                            <div class="joystick-knob" id="joystickKnob"></div>
+                        </div>
                         <button class="grab-btn" id="grabBtn" aria-label="抓取">抓</button>
-                        <button class="move-btn" id="moveRight" aria-label="右移">▶</button>
                     </div>
                 </div>
             </div>
@@ -546,8 +621,8 @@
                 <div class="collection-title">我的战利品 <span class="c-count" id="collectCount">0/8</span></div>
             </div>
             <div class="progress-track"><div class="progress-fill" id="collectProgress"></div></div>
-            <div class="shelf" id="shelf"><div class="empty-tip">一个都没有抓到，快点去搞一下～</div></div>
-            <div class="full-badge" id="fullBadge">🎉 全收集达成！全世界最会爪网管之人是你！ 🎉</div>
+            <div class="shelf" id="shelf"><div class="empty-tip">还没有夹到网管，快去搞一下～</div></div>
+            <div class="full-badge" id="fullBadge">🎉 全收集达成！你就是夹网管之王！ 🎉</div>
             <button class="card-btn" id="cardBtn">📸 保存战利品卡</button>
         </div>
     </div>
@@ -603,8 +678,9 @@
         const coinSlot = document.getElementById('coinSlot');
         const slotLabel = document.getElementById('slotLabel');
         const grabBtn = document.getElementById('grabBtn');
-        const moveLeft = document.getElementById('moveLeft');
-        const moveRight = document.getElementById('moveRight');
+        const joystick = document.getElementById('joystick');
+        const joystickKnob = document.getElementById('joystickKnob');
+        const joystickShaft = document.getElementById('joystickShaft');
         const machineEl = document.getElementById('machine');
         const shelf = document.getElementById('shelf');
         const collectCount = document.getElementById('collectCount');
@@ -801,14 +877,55 @@
         }
         requestAnimationFrame(moveLoop);
 
-        moveLeft.addEventListener('pointerdown', e => { e.preventDefault(); startMove('left'); });
-        moveLeft.addEventListener('pointerup', e => { e.preventDefault(); stopMove('left'); });
-        moveLeft.addEventListener('pointerleave', () => stopMove('left'));
-        moveLeft.addEventListener('pointercancel', () => stopMove('left'));
-        moveRight.addEventListener('pointerdown', e => { e.preventDefault(); startMove('right'); });
-        moveRight.addEventListener('pointerup', e => { e.preventDefault(); stopMove('right'); });
-        moveRight.addEventListener('pointerleave', () => stopMove('right'));
-        moveRight.addEventListener('pointercancel', () => stopMove('right'));
+        // 摇杆拖拽控制
+        let joyDragging = false;
+        let joyPointerId = null;
+        const JOY_MAX = 20;       // 摇杆头最大水平偏移(px)
+        const JOY_DEADZONE = 3;   // 中心死区(px)
+
+        function handleJoyMove(clientX) {
+            const rect = joystick.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            let offsetX = clientX - centerX;
+            offsetX = Math.max(-JOY_MAX, Math.min(JOY_MAX, offsetX));
+            joystickKnob.style.transform = `translate(calc(-50% + ${offsetX}px), -50%)`;
+            joystickShaft.style.transform = `translate(calc(-50% + ${offsetX * 0.5}px), -50%)`;
+            if (Math.abs(offsetX) < JOY_DEADZONE) {
+                keys.left = false; keys.right = false;
+            } else if (offsetX < 0) {
+                keys.left = true; keys.right = false;
+            } else {
+                keys.left = false; keys.right = true;
+            }
+        }
+        function joyReset() {
+            joyDragging = false;
+            joyPointerId = null;
+            joystick.classList.remove('dragging');
+            joystickKnob.style.transform = 'translate(-50%, -50%)';
+            joystickShaft.style.transform = 'translate(-50%, -50%)';
+            keys.left = false; keys.right = false;
+        }
+        joystick.addEventListener('pointerdown', e => {
+            e.preventDefault();
+            if (busy) return;
+            joyDragging = true;
+            joyPointerId = e.pointerId;
+            joystick.classList.add('dragging');
+            try { joystick.setPointerCapture(e.pointerId); } catch(_) {}
+            handleJoyMove(e.clientX);
+        });
+        joystick.addEventListener('pointermove', e => {
+            if (!joyDragging || e.pointerId !== joyPointerId) return;
+            e.preventDefault();
+            handleJoyMove(e.clientX);
+        });
+        joystick.addEventListener('pointerup', e => {
+            if (!joyDragging || e.pointerId !== joyPointerId) return;
+            e.preventDefault();
+            joyReset();
+        });
+        joystick.addEventListener('pointercancel', () => joyReset());
 
         document.addEventListener('keydown', e => {
             if (e.key === 'ArrowLeft') { keys.left = true; e.preventDefault(); }
@@ -840,7 +957,7 @@
                 setTimeout(() => coinSlot.classList.remove('shake-anim'), 420);
                 updateCoins();
                 setLed('投币成功 · +3 币，继续夹！');
-                flashHint('趁网管在上班，偷偷补3枚币给你 🪙');
+                flashHint('趁网管营业，偷偷补3枚币给你 🪙');
             } else {
                 Sfx.click().catch(() => {});
                 setLed('已有硬币，直接开夹！');
@@ -868,8 +985,8 @@
         function checkRestock() {
             const allCaught = PRIZES.every(p => p.caught);
             if (allCaught && !restockTimer) {
-                restockEndTime = Date.now() + 15000;
-                setLed('全部抓空！15秒后自动补仓…', true);
+                restockEndTime = Date.now() + 10000;
+                setLed('全部抓空！10秒后自动补仓…', true);
                 restockTimer = setInterval(() => {
                     const remain = Math.max(0, Math.ceil((restockEndTime - Date.now()) / 1000));
                     setLed(`补仓倒计时 ${remain}s…`, true);
@@ -889,7 +1006,7 @@
             void caseEl.offsetWidth;
             caseEl.classList.add('restock-flash');
             setLed('补仓完成！网管已上架，继续夹～');
-            flashHint('✨ 15秒到，娃娃机已自动补仓！');
+            flashHint('✨ 10秒到，娃娃机已自动补仓！');
         }
 
         // ============================================
@@ -911,8 +1028,8 @@
         function setBusy(v) {
             busy = v;
             grabBtn.disabled = v;
-            moveLeft.disabled = v;
-            moveRight.disabled = v;
+            joystick.classList.toggle('disabled', v);
+            if (v) joyReset();
         }
 
         async function grab() {
@@ -1059,7 +1176,7 @@
             const ids = Object.keys(caught);
             shelf.innerHTML = '';
             if (!ids.length) {
-                shelf.innerHTML = '<div class="empty-tip">还没有夹到网管，快去试试吧～</div>';
+                shelf.innerHTML = '<div class="empty-tip">还没有夹到网管，快去搞一下～</div>';
             } else {
                 ids.forEach(id => {
                     const p = PRIZE_MAP[id];
@@ -1167,7 +1284,7 @@
             if (!ids.length) {
                 ctx.fillStyle = '#b0a090';
                 ctx.font = '26px "PingFang SC",sans-serif';
-                ctx.fillText('还没有夹到网管，快去搞一下', W / 2, 480);
+                ctx.fillText('还没有夹到网管，快去搞一下～', W / 2, 480);
             } else {
                 const cols = 4, boxW = (W - 120) / cols;
                 const startY = 280;
@@ -1209,7 +1326,7 @@
             if (n >= total) {
                 ctx.fillStyle = '#f2b53d';
                 ctx.font = '800 30px "PingFang SC",sans-serif';
-                ctx.fillText('🎉 全收集达成！全世界最会夹网管之人！', W / 2, H - 120);
+                ctx.fillText('🎉 全收集达成！夹网管之王！', W / 2, H - 120);
             }
 
             ctx.fillStyle = 'rgba(160,138,120,.7)';
