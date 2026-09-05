@@ -299,7 +299,7 @@
             border-radius: 10px; padding: 3px 10px; box-shadow: inset 0 1px 3px rgba(0,0,0,.12);
             white-space: nowrap; font-variant-numeric: tabular-nums;
         }
-        .coin-count .coin-ico { font-size: 13px; }
+        .coin-count .coin-ico { width: 14px; height: 14px; display: inline-block; vertical-align: -2px; margin-right: 1px; }
         .coin-slot {
             width: 52px; height: 26px; border-radius: 6px;
             background: linear-gradient(180deg, #5a5448 0%, #4a443c 100%);
@@ -453,13 +453,14 @@
         @keyframes popIn { 0% { transform: scale(0); } 100% { transform: scale(1); } }
 
         .card-btn {
-            margin-top: 14px; width: 100%; padding: 13px; border: none; border-radius: 14px;
+            width: 36px; height: 36px; flex-shrink: 0; border: none; border-radius: 50%;
             background: linear-gradient(180deg, #f2b53d 0%, #e09a1f 100%);
-            color: #5a3e08; font-size: 15px; font-weight: 800; letter-spacing: 2px; cursor: pointer;
-            box-shadow: 0 5px 0 #b97c14, 0 8px 14px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.5);
+            color: #5a3e08; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 3px 0 #b97c14, 0 5px 10px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.5);
             transition: all .1s ease;
         }
-        .card-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #b97c14; }
+        .card-btn svg { width: 18px; height: 18px; }
+        .card-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #b97c14, 0 2px 5px rgba(0,0,0,.12); }
 
         /* 全收集庆祝横幅 */
         .full-badge {
@@ -529,6 +530,70 @@
             box-shadow: 0 1px 1px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.8);
         }
 
+        /* ============ 全收集庆祝大弹窗 ============ */
+        .celebrate-overlay {
+            position: fixed; inset: 0; z-index: 900; display: none;
+            align-items: center; justify-content: center;
+            background: radial-gradient(ellipse at center, rgba(60,30,10,.55) 0%, rgba(20,10,5,.82) 100%);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            opacity: 0; transition: opacity .35s ease;
+        }
+        .celebrate-overlay.show { display: flex; opacity: 1; }
+        .celebrate-modal {
+            position: relative; width: min(86vw, 380px); padding: 40px 28px 32px;
+            background: linear-gradient(160deg, #fffaf0 0%, #fdf3df 45%, #fae9c8 100%);
+            border-radius: 28px; text-align: center;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            box-shadow: 0 0 0 2px #c9a227, 0 24px 60px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.9);
+            transform: scale(.7) translateY(30px); opacity: 0;
+            transition: transform .5s cubic-bezier(.34,1.56,.64,1), opacity .4s ease;
+        }
+        .celebrate-overlay.show .celebrate-modal { transform: scale(1) translateY(0); opacity: 1; }
+        .celebrate-glow {
+            position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+            width: 200px; height: 200px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,215,100,.55) 0%, transparent 70%);
+            pointer-events: none; animation: celebratePulse 2s ease-in-out infinite;
+        }
+        @keyframes celebratePulse { 0%,100% { opacity: .6; transform: translateX(-50%) scale(1); } 50% { opacity: 1; transform: translateX(-50%) scale(1.15); } }
+        .celebrate-badge {
+            position: relative; z-index: 2; width: 72px; height: 72px; margin: 0 auto 14px;
+            display: flex; align-items: center; justify-content: center; font-size: 40px;
+            background: linear-gradient(145deg, #ffd76a, #e09a1f); border-radius: 50%;
+            box-shadow: 0 6px 18px rgba(224,154,31,.5), inset 0 2px 4px rgba(255,255,255,.7), inset 0 -2px 4px rgba(150,90,10,.3);
+            animation: celebrateBounce 1.2s ease-in-out infinite;
+        }
+        @keyframes celebrateBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .celebrate-title {
+            position: relative; z-index: 2; font-size: 28px; font-weight: 900; letter-spacing: 4px;
+            background: linear-gradient(180deg, #c9a227 0%, #8a6a1a 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; margin-bottom: 6px;
+            text-shadow: 0 2px 4px rgba(201,162,39,.2);
+        }
+        .celebrate-sub {
+            position: relative; z-index: 2; font-size: 15px; color: #8a6a3a; font-weight: 600;
+            letter-spacing: 3px; margin-bottom: 22px;
+        }
+        .celebrate-prizes {
+            position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center;
+            gap: 8px; margin-bottom: 26px; padding: 14px 10px;
+            background: rgba(255,255,255,.55); border-radius: 16px;
+            border: 1px solid rgba(201,162,39,.3);
+        }
+        .celebrate-prizes img { width: 38px; height: 38px; object-fit: contain; display: block;
+            animation: celebratePop .5s cubic-bezier(.34,1.56,.64,1) backwards; }
+        @keyframes celebratePop { 0% { transform: scale(0) rotate(-20deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+        .celebrate-close {
+            position: relative; z-index: 2; padding: 12px 44px; border: none; border-radius: 24px;
+            background: linear-gradient(180deg, #f2b53d 0%, #d99a1f 100%);
+            color: #5a3e08; font-size: 16px; font-weight: 800; letter-spacing: 3px; cursor: pointer;
+            box-shadow: 0 4px 0 #b97c14, 0 8px 16px rgba(224,154,31,.4), inset 0 1px 0 rgba(255,255,255,.6);
+            transition: all .12s ease;
+        }
+        .celebrate-close:active { transform: translateY(3px); box-shadow: 0 1px 0 #b97c14, 0 3px 8px rgba(224,154,31,.3); }
+
         /* ============ 手机端 / 矮屏：整页适配视口高度 ============ */
         @media (max-width: 600px), (max-height: 800px) {
             body { height: 100dvh; min-height: 100dvh; overflow: hidden; padding-bottom: 0; }
@@ -567,7 +632,8 @@
             .shelf-item .si-img { width: 26px; height: 26px; }
             .shelf-item .si-count { font-size: 11px; }
             .full-badge { margin-top: 8px; padding: 7px; font-size: 13px; }
-            .card-btn { margin-top: 8px; padding: 10px; font-size: 13px; letter-spacing: 1px; }
+            .card-btn { width: 32px; height: 32px; }
+            .card-btn svg { width: 16px; height: 16px; }
             .page-watermark { font-size: 10px; top: 8px; left: 8px; }
             .sound-toggle { width: 38px; height: 38px; top: 8px; right: 8px; }
             .sound-toggle svg { width: 19px; height: 19px; }
@@ -650,7 +716,7 @@
                 <!-- 操控台 -->
                 <div class="console">
                     <div class="coin-box">
-                        <div class="coin-count"><span class="coin-ico">🪙</span> × <span id="coinNum">8</span></div>
+                        <div class="coin-count"><span class="coin-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#f2b53d" stroke="#c9941a" stroke-width="1.5"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#c9941a" stroke-width="1.2"/><text x="12" y="16" text-anchor="middle" font-size="9" font-weight="800" fill="#8a6a1a">¥</text></svg></span> × <span id="coinNum">8</span></div>
                         <div class="coin-slot" id="coinSlot">
                             <span class="slot-label" id="slotLabel">投币</span>
                         </div>
@@ -672,11 +738,25 @@
         <div class="collection">
             <div class="collection-head">
                 <div class="collection-title">我的战利品 <span class="c-count" id="collectCount">0/8</span></div>
+                <button class="card-btn" id="cardBtn" title="保存战利品卡" aria-label="保存战利品卡">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </button>
             </div>
             <div class="progress-track"><div class="progress-fill" id="collectProgress"></div></div>
             <div class="shelf" id="shelf"><div class="empty-tip">还没有夹到网管，快去搞一下～</div></div>
             <div class="full-badge" id="fullBadge">🎉 全收集达成！你就是夹网管之王！ 🎉</div>
-            <button class="card-btn" id="cardBtn">📸 保存战利品卡</button>
+        </div>
+    </div>
+
+    <!-- 全收集庆祝大弹窗 -->
+    <div class="celebrate-overlay" id="celebrateOverlay">
+        <div class="celebrate-modal">
+            <div class="celebrate-glow"></div>
+            <div class="celebrate-badge">🏆</div>
+            <div class="celebrate-title">全收集达成！</div>
+            <div class="celebrate-sub">你就是夹网管之王</div>
+            <div class="celebrate-prizes" id="celebratePrizes"></div>
+            <button class="celebrate-close" id="celebrateClose">太棒了！</button>
         </div>
     </div>
 
@@ -862,16 +942,32 @@
             }
             return { x: xPx, y: cy };
         }
-        // 随机放置一个娃娃（位置每次不同；堆太高会自动换列）
+        // 随机放置一个娃娃（优先平铺在地板上，最多叠 2 层，不垒高塔）
         function placePrize(p) {
             const w = caseW();
             const box = PRIZE_BOX;
             const lo = box * 0.7 + 4, hi = w - CHUTE_W - box * 0.7 - 4;
-            for (let t = 0; t < 14; t++) {
+            const floorY = caseH() - 5 - box / 2;
+            const maxStackY = floorY - box * 1.6; // 最多约 2 层
+            // 第一阶段：只放地板上，不堆叠
+            for (let t = 0; t < 24; t++) {
+                const x = lo + Math.random() * Math.max(1, hi - lo);
+                let canPlace = true;
+                for (const q of PRIZES) {
+                    if (q === p || q.caught || q.xPx === undefined) continue;
+                    if (Math.abs(q.xPx - x) < box * 0.92 && q.yPx > floorY - box * 0.35) {
+                        canPlace = false; break;
+                    }
+                }
+                if (canPlace) { p.xPx = x; p.yPx = floorY; return; }
+            }
+            // 第二阶段：地板满了，允许轻堆叠（不超过 2 层）
+            for (let t = 0; t < 24; t++) {
                 const x = lo + Math.random() * Math.max(1, hi - lo);
                 const s = stackPrizeAt(p, x);
-                if (s.y > 26 + box / 2) { p.xPx = s.x; p.yPx = s.y; return; }
+                if (s.y >= maxStackY) { p.xPx = s.x; p.yPx = s.y; return; }
             }
+            // 兜底
             const s = stackPrizeAt(p, lo + Math.random() * Math.max(1, hi - lo));
             p.xPx = s.x; p.yPx = s.y;
         }
@@ -1127,24 +1223,109 @@
         function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
         function caseH() { return caseEl.clientHeight; }
 
-        // 半路松爪：网管从爪中掉落回箱、按碰撞重新堆叠（真实的"夹到了但没带回来"）
+        // 半路松爪：网管从爪中掉落回箱，带物理碰撞（砸到其他娃娃会有运动和加速度）
+        // 爪子保持闭合，不打开
         function dropPrizeBack(p, fromXpx, fromYpx) {
-            const w = caseW(), h = caseH();
-            const jitter = (Math.random() * 26) - 13;
-            const lo = PRIZE_BOX * 0.7 + 4, hi = w - CHUTE_W - PRIZE_BOX * 0.7 - 4;
-            const x = clamp(fromXpx + jitter, lo, Math.max(lo, hi));
-            const spot = stackPrizeAt(p, x);
-            p.xPx = spot.x; p.yPx = spot.y; p.placed = true;
-            const el = p.el;
-            el.style.transition = 'none';
-            el.style.left = (fromXpx / w * 100) + '%';
-            el.style.top = (fromYpx / h * 100) + '%';
-            el.classList.remove('captured');
-            el.style.opacity = '1';
-            void el.offsetWidth;
-            el.style.transition = 'top .55s cubic-bezier(.3,1.3,.5,1), left .45s cubic-bezier(.3,1.3,.5,1)';
-            el.style.left = (spot.x / w * 100) + '%';
-            el.style.top = (spot.y / h * 100) + '%';
+            return new Promise((resolve) => {
+                const w = caseW(), h = caseH();
+                const box = PRIZE_BOX;
+                const floorY = h - 5 - box / 2;
+                const leftWall = box / 2 + 4;
+                const rightWall = w - CHUTE_W - box / 2 - 4;
+                // 初始化所有娃娃速度
+                PRIZES.forEach(q => { if (!q.caught && q.placed) { q.vx = q.vx || 0; q.vy = q.vy || 0; } });
+                // 掉落娃娃：从爪子位置出发，给一个向下的初速度和水平随机偏移
+                p.xPx = clamp(fromXpx + (Math.random() * 20 - 10), leftWall, rightWall);
+                p.yPx = fromYpx;
+                p.vx = (Math.random() * 3 - 1.5);
+                p.vy = 2;
+                p.placed = true;
+                const el = p.el;
+                el.style.transition = 'none';
+                el.classList.remove('captured');
+                el.style.opacity = '1';
+                el.style.left = (p.xPx / w * 100) + '%';
+                el.style.top = (p.yPx / h * 100) + '%';
+                void el.offsetWidth;
+
+                const gravity = 0.55;
+                const restitution = 0.32;
+                const friction = 0.90;
+                const collideR = box * 0.82;
+                let stillFrames = 0;
+                const maxFrames = 360; // 最多 6 秒
+
+                function step(frame) {
+                    let anyMoving = false;
+                    // 更新位置 + 重力
+                    for (const q of PRIZES) {
+                        if (q.caught || !q.placed || !q.el) continue;
+                        q.vy += gravity;
+                        q.xPx += q.vx;
+                        q.yPx += q.vy;
+                        // 地板
+                        if (q.yPx > floorY) {
+                            q.yPx = floorY;
+                            if (Math.abs(q.vy) > 1.8) {
+                                q.vy = -q.vy * restitution;
+                                anyMoving = true;
+                            } else {
+                                q.vy = 0;
+                            }
+                            q.vx *= friction;
+                        }
+                        // 左右墙
+                        if (q.xPx < leftWall) { q.xPx = leftWall; q.vx = Math.abs(q.vx) * restitution; }
+                        if (q.xPx > rightWall) { q.xPx = rightWall; q.vx = -Math.abs(q.vx) * restitution; }
+                        if (Math.abs(q.vx) > 0.08 || Math.abs(q.vy) > 0.08) anyMoving = true;
+                    }
+                    // 娃娃间碰撞
+                    for (let i = 0; i < PRIZES.length; i++) {
+                        const a = PRIZES[i];
+                        if (a.caught || !a.placed || !a.el) continue;
+                        for (let j = i + 1; j < PRIZES.length; j++) {
+                            const b = PRIZES[j];
+                            if (b.caught || !b.placed || !b.el) continue;
+                            const dx = b.xPx - a.xPx;
+                            const dy = b.yPx - a.yPx;
+                            const dist = Math.sqrt(dx * dx + dy * dy);
+                            if (dist < collideR && dist > 0.01) {
+                                const nx = dx / dist, ny = dy / dist;
+                                const overlap = (collideR - dist) / 2;
+                                a.xPx -= nx * overlap;
+                                a.yPx -= ny * overlap;
+                                b.xPx += nx * overlap;
+                                b.yPx += ny * overlap;
+                                const dvx = b.vx - a.vx, dvy = b.vy - a.vy;
+                                const dot = dvx * nx + dvy * ny;
+                                if (dot < 0) {
+                                    const impulse = dot * 0.85;
+                                    a.vx += nx * impulse;
+                                    a.vy += ny * impulse;
+                                    b.vx -= nx * impulse;
+                                    b.vy -= ny * impulse;
+                                    anyMoving = true;
+                                }
+                            }
+                        }
+                    }
+                    // 更新 DOM
+                    for (const q of PRIZES) {
+                        if (!q.el) continue;
+                        q.el.style.left = (q.xPx / w * 100) + '%';
+                        q.el.style.top = (q.yPx / h * 100) + '%';
+                    }
+                    if (!anyMoving) stillFrames++; else stillFrames = 0;
+                    if (stillFrames >= 8 || frame >= maxFrames) {
+                        // 物理结束，清零速度
+                        PRIZES.forEach(q => { q.vx = 0; q.vy = 0; });
+                        resolve();
+                    } else {
+                        requestAnimationFrame(() => step(frame + 1));
+                    }
+                }
+                requestAnimationFrame(() => step(0));
+            });
         }
 
         function setBusy(v) {
@@ -1219,7 +1400,7 @@
             setClawTop(clawHome, true, true);
             await sleep(540);
 
-            // 5. 半路松爪：确实夹到了，但还没到出货口爪子就松了，网管掉回箱里
+            // 5. 半路松爪：确实夹到了，但还没到出货口爪子就松了，网管掉回箱里（爪子保持闭合）
             if (grabbed && !success) {
                 await sleep(30 + Math.random() * 260);
                 setLed('哎呀，爪子松了……');
@@ -1229,9 +1410,8 @@
                 const dropX = clamp(clawRect.left + clawRect.width / 2 - cRect.left, 8, caseW() - 8);
                 const dropY = clawRect.top + 66 - cRect.top;
                 heldPrizeEl.classList.add('hide');
-                clawEl.classList.remove('closed');
-                dropPrizeBack(target, dropX, dropY);
-                await sleep(720);
+                // 爪子保持闭合，不打开
+                await dropPrizeBack(target, dropX, dropY);
                 setClawTop(clawHome, true, true);
                 await sleep(180);
                 animateClawX(0.5);
@@ -1366,7 +1546,19 @@
                     setTimeout(() => c.remove(), 4800);
                 }, Math.random() * 400);
             }
-            flashHint('🎉 全收集！保存战利品卡留作纪念吧！', 4000);
+            // 显示大弹窗，展示全部战利品
+            const cp = document.getElementById('celebratePrizes');
+            cp.innerHTML = '';
+            PRIZES.forEach((p, i) => {
+                const img = document.createElement('img');
+                img.src = p.image;
+                img.alt = p.name;
+                img.title = p.name;
+                img.style.animationDelay = (i * 0.08) + 's';
+                cp.appendChild(img);
+            });
+            const overlay = document.getElementById('celebrateOverlay');
+            overlay.classList.add('show');
         }
 
         // ============================================
@@ -1502,7 +1694,11 @@
                     if (im && im.complete && im.naturalWidth > 0) {
                         ctx.save();
                         ctx.beginPath(); ctx.arc(tx, ty, 46, 0, Math.PI * 2); ctx.clip();
-                        ctx.drawImage(im, tx - 46, ty - 46, 92, 92);
+                        // 等比缩放居中，不压扁
+                        const iw = im.naturalWidth, ih = im.naturalHeight;
+                        const sc = Math.min(92 / iw, 92 / ih);
+                        const dw = iw * sc, dh = ih * sc;
+                        ctx.drawImage(im, tx - dw / 2, ty - dh / 2, dw, dh);
                         ctx.restore();
                     } else {
                         ctx.font = '52px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -1600,8 +1796,19 @@
 
         grabBtn.addEventListener('click', () => { if (!busy) grab(); });
 
+        // 全收集弹窗关闭
+        document.getElementById('celebrateClose').addEventListener('click', () => {
+            document.getElementById('celebrateOverlay').classList.remove('show');
+        });
+        document.getElementById('celebrateOverlay').addEventListener('click', (e) => {
+            if (e.target.id === 'celebrateOverlay') e.currentTarget.classList.remove('show');
+        });
+
         setTimeout(() => { flashHint('拖动摇杆移动爪爪 · 对准网管按「抓」', 3200); }, 900);
         setLed('READY · 欢迎光临');
     </script>
 </body>
 </html>
+
+
+
