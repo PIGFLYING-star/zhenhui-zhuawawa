@@ -118,7 +118,12 @@
 
         /* 机身 */
         .machine-body {
-            background: linear-gradient(180deg, #fffdf8 0%, #fbf4ea 100%);
+            background:
+                radial-gradient(circle at 12px 12px, rgba(150,120,90,.16) 0 2px, transparent 2.5px),
+                radial-gradient(circle at calc(100% - 12px) 12px, rgba(150,120,90,.16) 0 2px, transparent 2.5px),
+                radial-gradient(circle at 12px calc(100% - 12px), rgba(150,120,90,.16) 0 2px, transparent 2.5px),
+                radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), rgba(150,120,90,.16) 0 2px, transparent 2.5px),
+                linear-gradient(180deg, #fffdf8 0%, #fbf4ea 100%);
             border-radius: 0 0 24px 24px;
             padding: 10px 12px 14px;
             box-shadow: 0 6px 0 #e2d8c8, 0 18px 30px rgba(0,0,0,.12), inset 0 3px 8px rgba(255,255,255,.9);
@@ -157,6 +162,16 @@
                 linear-gradient(180deg, #fff1e6 0%, #f3ece0 100%);
         }
         .case-back .stars { position: absolute; color: rgba(255,255,255,.8); font-size: 14px; user-select: none; }
+        /* 橱窗底部：内壁地面 + 落影（娃娃堆叠的台面） */
+        .case-back::after {
+            content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40px; z-index: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(230,190,150,.30) 65%, rgba(214,170,128,.42) 100%);
+        }
+        .glass-case::after {
+            content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; z-index: 3; pointer-events: none;
+            background: linear-gradient(180deg, transparent, rgba(120,90,70,.10) 55%, rgba(120,90,70,.20));
+            border-top: 1px solid rgba(120,90,70,.12);
+        }
 
         /* 抓爪轨道 */
         .claw-rail {
@@ -194,23 +209,18 @@
         .prize {
             position: absolute; transform: translate(-50%, -50%);
             z-index: 8; pointer-events: none;
-            filter: drop-shadow(0 5px 4px rgba(0,0,0,.28));
-            animation: bob 2.8s ease-in-out infinite;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,.22));
             transition: filter .2s ease, opacity .25s ease;
         }
         .prize img { width: 48px; height: 48px; object-fit: contain; display: block; pointer-events: none; }
-        .prize.captured { opacity: 0; transform: translate(-50%, -50%) scale(0.3); filter: drop-shadow(0 0 10px #ffe9a8); animation: none; }
-        @keyframes bob {
-            0%,100% { transform: translate(-50%,-50%) translateY(0) rotate(-3deg); }
-            50% { transform: translate(-50%,-50%) translateY(-9px) rotate(3deg); }
-        }
-        /* 稀有度光晕 */
-        .prize[data-rarity="rare"] { filter: drop-shadow(0 5px 4px rgba(0,0,0,.28)) drop-shadow(0 0 8px rgba(120,200,255,.75)); }
-        .prize[data-rarity="legendary"] { filter: drop-shadow(0 5px 4px rgba(0,0,0,.28)) drop-shadow(0 0 10px rgba(255,200,80,.9)); }
-        .prize[data-rarity="legendary"] { animation: bob 2.8s ease-in-out infinite, legendaryGlow 1.6s ease-in-out infinite; }
+        .prize.captured { opacity: 0; transform: translate(-50%, -50%) scale(0.3); filter: drop-shadow(0 0 10px #ffe9a8); }
+        /* 稀有度光晕（只发光、不漂浮） */
+        .prize[data-rarity="rare"] { filter: drop-shadow(0 2px 2px rgba(0,0,0,.22)) drop-shadow(0 0 8px rgba(120,200,255,.75)); }
+        .prize[data-rarity="legendary"] { filter: drop-shadow(0 2px 2px rgba(0,0,0,.22)) drop-shadow(0 0 10px rgba(255,200,80,.9)); }
+        .prize[data-rarity="legendary"] { animation: legendaryGlow 1.6s ease-in-out infinite; }
         @keyframes legendaryGlow {
-            0%,100% { filter: drop-shadow(0 5px 4px rgba(0,0,0,.28)) drop-shadow(0 0 6px rgba(255,200,80,.6)); }
-            50% { filter: drop-shadow(0 5px 4px rgba(0,0,0,.28)) drop-shadow(0 0 14px rgba(255,220,120,1)); }
+            0%,100% { filter: drop-shadow(0 2px 2px rgba(0,0,0,.22)) drop-shadow(0 0 6px rgba(255,200,80,.6)); }
+            50% { filter: drop-shadow(0 2px 2px rgba(0,0,0,.22)) drop-shadow(0 0 14px rgba(255,220,120,1)); }
         }
 
         /* ============ 抓爪 ============ */
@@ -236,6 +246,7 @@
             transform-origin: 50% 6px;
             background: linear-gradient(180deg, #dde3ea 0%, #a6aeba 55%, #707986 100%);
             border-radius: 7px 7px 4px 4px;
+            box-shadow: inset 1px 0 0 rgba(255,255,255,.4), inset -1px 0 0 rgba(0,0,0,.12);
             transition: transform .22s cubic-bezier(.34,1.56,.64,1);
         }
         .arm::after {
@@ -270,7 +281,12 @@
         /* ============ 操控台 ============ */
         .console {
             margin-top: 10px; display: flex; align-items: center; gap: 10px;
-            background: linear-gradient(180deg, #fffdf8 0%, #f6eee2 100%);
+            background:
+                radial-gradient(circle at 8px 8px, rgba(120,100,80,.22) 0 1.5px, transparent 2px),
+                radial-gradient(circle at calc(100% - 8px) 8px, rgba(120,100,80,.22) 0 1.5px, transparent 2px),
+                radial-gradient(circle at 8px calc(100% - 8px), rgba(120,100,80,.22) 0 1.5px, transparent 2px),
+                radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), rgba(120,100,80,.22) 0 1.5px, transparent 2px),
+                linear-gradient(180deg, #fffdf8 0%, #f6eee2 100%);
             border-radius: 16px; padding: 10px 12px;
             box-shadow: inset 0 2px 4px rgba(0,0,0,.05), 0 2px 0 #e6dccb, 0 8px 16px rgba(0,0,0,.08);
         }
@@ -479,6 +495,40 @@
 
         button { -webkit-tap-highlight-color: transparent; }
 
+        /* ============ 细节装饰：顶棚条纹 / 螺丝 / 爪座 ============ */
+        .machine-top::before {
+            content: ''; position: absolute; top: 7px; left: 14px; right: 14px; height: 5px; border-radius: 3px;
+            background: repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 10px, rgba(140,40,30,.18) 10px 20px);
+            pointer-events: none;
+        }
+        .machine-top::after {
+            content: ''; position: absolute; left: 22%; right: 22%; bottom: 5px; height: 3px; border-radius: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,225,150,.55) 30%, rgba(255,225,150,.55) 70%, transparent);
+            box-shadow: 0 0 6px rgba(255,200,120,.5);
+            pointer-events: none;
+        }
+        .screw {
+            position: absolute; width: 10px; height: 10px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #e8e4dc, #9a948a 55%, #5a554d 100%);
+            box-shadow: 0 1px 1px rgba(0,0,0,.35), inset 0 1px 1px rgba(255,255,255,.5);
+        }
+        .screw::after {
+            content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 1.5px; border-radius: 1px;
+            background: #3c3832; transform: translate(-50%, -50%) rotate(38deg);
+        }
+        .machine-top .screw { z-index: 2; }
+        .machine-top .screw.s1 { top: 9px; left: 11px; }
+        .machine-top .screw.s2 { top: 9px; right: 11px; }
+        .machine-top .screw.s3 { bottom: 9px; left: 11px; }
+        .machine-top .screw.s4 { bottom: 9px; right: 11px; }
+        /* 爪头连接座（钢索与爪身的金属卡扣） */
+        .claw-collar {
+            position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+            width: 22px; height: 6px; border-radius: 3px; z-index: 2;
+            background: linear-gradient(180deg, #eef1f6, #b6bdc8 55%, #7c8491);
+            box-shadow: 0 1px 1px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.8);
+        }
+
         /* ============ 手机端 / 矮屏：整页适配视口高度 ============ */
         @media (max-width: 600px), (max-height: 800px) {
             body { height: 100dvh; min-height: 100dvh; overflow: hidden; padding-bottom: 0; }
@@ -565,6 +615,8 @@
                     <div class="en">CLAW MACHINE</div>
                 </div>
                 <div class="led-display" id="led">READY · 欢迎光临</div>
+                <span class="screw s1"></span><span class="screw s2"></span>
+                <span class="screw s3"></span><span class="screw s4"></span>
             </div>
 
             <!-- 机身 -->
@@ -582,6 +634,7 @@
                     <div class="claw-cable" id="clawCable"></div>
                     <div class="claw" id="claw">
                         <div class="claw-head"></div>
+                        <div class="claw-collar"></div>
                         <div class="claw-arms">
                             <div class="arm arm-l"></div>
                             <div class="arm arm-m"></div>
@@ -664,6 +717,12 @@
         let sway = 0;
         let restockTimer = null;
         let restockEndTime = 0;
+
+        // 娃娃碰撞箱边长 & 出货口预留宽度（px，橱窗内）
+        const PRIZE_BOX = 40;
+        const CHUTE_W = 46;
+        function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+        function caseW() { return caseEl.clientWidth; }
 
         // ============================================
         // DOM
@@ -785,20 +844,73 @@
         // ============================================
         // 生成娃娃
         // ============================================
-        function spawnPrizes() {
+        // 计算娃娃在某 x（px）落下后停在哪：落在地板上，或叠在重叠列里最高的那个上面（碰撞堆叠）
+        function stackPrizeAt(p, xPx) {
+            const h = caseH();
+            const box = PRIZE_BOX;
+            const floorTop = h - 5;
+            let cy = floorTop - box / 2; // 先落在地板上
+            for (const q of PRIZES) {
+                if (q === p) continue;
+                if (q.caught) continue;
+                if (q.xPx === undefined || q.yPx === undefined) continue;
+                const xOverlap = Math.abs(q.xPx - xPx) < (box + q.box) / 2;
+                if (xOverlap) {
+                    const cand = (q.yPx - q.box / 2) - box / 2;
+                    if (cand < cy) cy = cand; // 停在最高的那个上面
+                }
+            }
+            return { x: xPx, y: cy };
+        }
+        // 随机放置一个娃娃（位置每次不同；堆太高会自动换列）
+        function placePrize(p) {
+            const w = caseW();
+            const box = PRIZE_BOX;
+            const lo = box * 0.7 + 4, hi = w - CHUTE_W - box * 0.7 - 4;
+            for (let t = 0; t < 14; t++) {
+                const x = lo + Math.random() * Math.max(1, hi - lo);
+                const s = stackPrizeAt(p, x);
+                if (s.y > 26 + box / 2) { p.xPx = s.x; p.yPx = s.y; return; }
+            }
+            const s = stackPrizeAt(p, lo + Math.random() * Math.max(1, hi - lo));
+            p.xPx = s.x; p.yPx = s.y;
+        }
+        // 生成娃娃：随机位置 + 碰撞堆叠在底部；补货/开局从箱底涌出
+        function spawnPrizes(surge) {
             prizesWrap.innerHTML = '';
-            PRIZES.forEach(p => {
+            PRIZES.forEach(p => { p.caught = false; p.placed = true; p.box = PRIZE_BOX; p.xPx = undefined; p.yPx = undefined; });
+            // 随机顺序放置，让堆叠更自然
+            const order = PRIZES.slice();
+            for (let i = order.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [order[i], order[j]] = [order[j], order[i]];
+            }
+            order.forEach(p => placePrize(p));
+            const w = caseW(), h = caseH();
+            PRIZES.forEach((p, i) => {
                 const el = document.createElement('div');
                 el.className = 'prize';
                 el.dataset.id = p.id;
                 el.dataset.rarity = p.rarity;
-                el.style.left = (p.x * 100) + '%';
-                el.style.top = (p.y * 100) + '%';
-                el.style.animationDelay = (Math.random() * 1.2).toFixed(2) + 's';
                 el.innerHTML = `<img src="${p.image}" alt="${p.name}" draggable="false">`;
+                el.style.left = (p.xPx / w * 100) + '%';
+                el.style.top = (p.yPx / h * 100) + '%';
                 p.el = el;
                 prizesWrap.appendChild(el);
             });
+            // 涌出动画：从箱底冒上来（而不是原地闪现）
+            if (surge !== false) {
+                PRIZES.forEach((p, i) => {
+                    const el = p.el;
+                    el.style.transition = 'none';
+                    el.style.top = '118%';
+                    void el.offsetWidth;
+                    el.style.transition = 'top .6s cubic-bezier(.22,1.35,.36,1)';
+                    el.style.transitionDelay = (i * 0.085) + 's';
+                    el.style.top = (p.yPx / h * 100) + '%';
+                    setTimeout(() => { el.style.transitionDelay = '0s'; }, 1000);
+                });
+            }
             const back = document.getElementById('caseBack');
             back.querySelectorAll('.stars').forEach(s => s.remove());
             for (let i = 0; i < 6; i++) {
@@ -812,7 +924,7 @@
                 back.appendChild(s);
             }
         }
-        spawnPrizes();
+        spawnPrizes(true);
 
         // ============================================
         // 爪子移动 & 钢索
@@ -985,8 +1097,8 @@
         function checkRestock() {
             const allCaught = PRIZES.every(p => p.caught);
             if (allCaught && !restockTimer) {
-                restockEndTime = Date.now() + 10000;
-                setLed('全部抓空！10秒后自动补仓…', true);
+                restockEndTime = Date.now() + 5000;
+                setLed('全部抓空！5秒后自动补仓…', true);
                 restockTimer = setInterval(() => {
                     const remain = Math.max(0, Math.ceil((restockEndTime - Date.now()) / 1000));
                     setLed(`补仓倒计时 ${remain}s…`, true);
@@ -999,14 +1111,14 @@
             }
         }
         function doRestock() {
-            PRIZES.forEach(p => { p.caught = false; });
-            spawnPrizes();
+            PRIZES.forEach(p => { p.caught = false; p.placed = true; });
+            spawnPrizes(true);
             Sfx.restock().catch(() => {});
             caseEl.classList.remove('restock-flash');
             void caseEl.offsetWidth;
             caseEl.classList.add('restock-flash');
             setLed('补仓完成！网管已上架，继续夹～');
-            flashHint('✨ 10秒到，娃娃机已自动补仓！');
+            flashHint('✨ 5秒到，娃娃机已自动补仓！');
         }
 
         // ============================================
@@ -1015,14 +1127,24 @@
         function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
         function caseH() { return caseEl.clientHeight; }
 
-        function findTarget() {
-            let best = null, bestD = 1;
-            PRIZES.forEach(p => {
-                if (p.caught) return;
-                const d = Math.abs(p.x - clawX);
-                if (d < bestD) { bestD = d; best = p; }
-            });
-            return (bestD < 0.11) ? best : null;
+        // 半路松爪：网管从爪中掉落回箱、按碰撞重新堆叠（真实的"夹到了但没带回来"）
+        function dropPrizeBack(p, fromXpx, fromYpx) {
+            const w = caseW(), h = caseH();
+            const jitter = (Math.random() * 26) - 13;
+            const lo = PRIZE_BOX * 0.7 + 4, hi = w - CHUTE_W - PRIZE_BOX * 0.7 - 4;
+            const x = clamp(fromXpx + jitter, lo, Math.max(lo, hi));
+            const spot = stackPrizeAt(p, x);
+            p.xPx = spot.x; p.yPx = spot.y; p.placed = true;
+            const el = p.el;
+            el.style.transition = 'none';
+            el.style.left = (fromXpx / w * 100) + '%';
+            el.style.top = (fromYpx / h * 100) + '%';
+            el.classList.remove('captured');
+            el.style.opacity = '1';
+            void el.offsetWidth;
+            el.style.transition = 'top .55s cubic-bezier(.3,1.3,.5,1), left .45s cubic-bezier(.3,1.3,.5,1)';
+            el.style.left = (spot.x / w * 100) + '%';
+            el.style.top = (spot.y / h * 100) + '%';
         }
 
         function setBusy(v) {
@@ -1046,15 +1168,24 @@
             updateCoins();
             setBusy(true);
 
-            const target = findTarget();
             const chuteX = 0.90;
             const CH = caseH();
-            const prizeY = target ? target.y * CH : CH - 46;
             const clawHome = 20;
-            const grabTop = target ? Math.max(26, prizeY - 58) : CH - 62;
+
+            // 找爪尖正下方那一列、堆在最上面的娃娃（碰撞箱命中判定）
+            const tipXpx = clawX * caseW();
+            let target = null, bestTop = Infinity;
+            for (const p of PRIZES) {
+                if (p.caught || !p.placed) continue;
+                if (Math.abs(p.xPx - tipXpx) < (p.box + PRIZE_BOX) / 2) {
+                    if (p.yPx < bestTop) { bestTop = p.yPx; target = p; }
+                }
+            }
+            const grabbed = !!target;
+            const grabTop = target ? Math.max(26, target.yPx - 83) : CH - 62;
 
             // 1. 下爪（弹性过冲）
-            setLed(target ? '抓取中……' : '下爪中……');
+            setLed(grabbed ? '抓取中……' : '下爪中……');
             Sfx.descend().catch(() => {});
             clawEl.classList.remove('closed');
             sway = 0;
@@ -1073,68 +1204,89 @@
             clawEl.classList.remove('squeeze');
             await sleep(90);
 
-            // 3. 判定
+            // 3. 夹住判定：爪下有娃娃 → 真的夹起来；夹住后决定能否带回（也可能半路松爪）
             let success = false;
-            if (target) {
+            if (grabbed) {
+                target.placed = false;
+                target.el.classList.add('captured');
+                heldPrizeEl.classList.remove('hide');
+                heldPrizeEl.innerHTML = `<img src="${target.image}" alt="${target.name}">`;
                 success = Math.random() < 0.72;
             }
 
-            if (success) {
-                target.caught = true;
-                target.el.classList.add('captured');
-                setTimeout(() => target.el.remove(), 260);
-                heldPrizeEl.classList.remove('hide');
-                heldPrizeEl.innerHTML = `<img src="${target.image}" alt="${target.name}">`;
+            // 4. 上升（带轻微摆动）
+            if (grabbed) { setLed('夹到啦！稳住！'); sway = -3; } else { setLed('上升中……'); }
+            setClawTop(clawHome, true, true);
+            await sleep(540);
 
-                // 4. 上升（带轻微摆动）
-                setLed('夹到啦！稳住！');
-                sway = -3;
-                setClawTop(clawHome, true, true);
-                await sleep(540);
-
-                // 5. 移动到出货口
-                setLed('送往出货口……');
-                animateClawX(chuteX);
-                await sleep(560);
-
-                // 6. 松爪掉落（弹性回弹）
-                setLed('GET！出货啦！');
-                Sfx.drop().catch(() => {});
-                clawEl.classList.remove('closed');
-                heldPrizeEl.style.transition = 'top .42s cubic-bezier(.34,1.5,.64,1), opacity .25s ease';
-                heldPrizeEl.style.top = (caseH() - 30) + 'px';
-                await sleep(400);
-                heldPrizeEl.classList.add('hide');
-                await sleep(80);
-                heldPrizeEl.style.top = '62px';
-                heldPrizeEl.style.transition = 'opacity .2s ease';
-
-                // 7. 娃娃飞出 → 战利品区
-                Sfx.pop().catch(() => {});
-                flyPrizeToShelf(target);
-
-                caught[target.id] = (caught[target.id] || 0) + 1;
-                caughtTypes.add(target.id);
-                updateCollection();
-                Sfx.win().catch(() => {});
-
-                // 8. 爪子回中间
-                setClawTop(clawHome, true);
-                animateClawX(0.5);
-                setLed(successText());
-                if (caughtTypes.size === PRIZES.length) celebrate();
-                checkRestock();
-            } else {
-                setLed('哎呀，没夹住……');
+            // 5. 半路松爪：确实夹到了，但还没到出货口爪子就松了，网管掉回箱里
+            if (grabbed && !success) {
+                await sleep(30 + Math.random() * 260);
+                setLed('哎呀，爪子松了……');
                 Sfx.fail().catch(() => {});
-                await sleep(260);
+                const cRect = caseEl.getBoundingClientRect();
+                const clawRect = clawEl.getBoundingClientRect();
+                const dropX = clamp(clawRect.left + clawRect.width / 2 - cRect.left, 8, caseW() - 8);
+                const dropY = clawRect.top + 66 - cRect.top;
+                heldPrizeEl.classList.add('hide');
                 clawEl.classList.remove('closed');
+                dropPrizeBack(target, dropX, dropY);
+                await sleep(720);
                 setClawTop(clawHome, true, true);
-                await sleep(540);
+                await sleep(180);
                 animateClawX(0.5);
                 setLed(successText());
+                setBusy(false);
+                return;
             }
 
+            // 6. 移向出货口
+            if (grabbed && success) {
+                setLed('送往出货口……');
+            } else {
+                setLed('没有对准网管，返回中……');
+            }
+            animateClawX(chuteX);
+            await sleep(560);
+
+            if (!grabbed) {
+                clawEl.classList.remove('closed');
+                setLed(successText());
+                await sleep(260);
+                animateClawX(0.5);
+                setBusy(false);
+                return;
+            }
+
+            // 7. 松爪出货（成功）
+            setLed('GET！出货啦！');
+            Sfx.drop().catch(() => {});
+            clawEl.classList.remove('closed');
+            heldPrizeEl.style.transition = 'top .42s cubic-bezier(.34,1.5,.64,1), opacity .25s ease';
+            heldPrizeEl.style.top = (caseH() - 30) + 'px';
+            await sleep(400);
+            heldPrizeEl.classList.add('hide');
+            await sleep(80);
+            heldPrizeEl.style.top = '62px';
+            heldPrizeEl.style.transition = 'opacity .2s ease';
+
+            // 8. 娃娃飞出 → 战利品区
+            target.caught = true;
+            target.el.remove();
+            Sfx.pop().catch(() => {});
+            flyPrizeToShelf(target);
+
+            caught[target.id] = (caught[target.id] || 0) + 1;
+            caughtTypes.add(target.id);
+            updateCollection();
+            Sfx.win().catch(() => {});
+
+            // 9. 爪子回中间
+            setClawTop(clawHome, true);
+            animateClawX(0.5);
+            setLed(successText());
+            if (caughtTypes.size === PRIZES.length) celebrate();
+            checkRestock();
             setBusy(false);
         }
 
@@ -1236,102 +1388,177 @@
                 setTimeout(() => resolve(false), 2000);
             })));
 
-            const W = 640, H = 880;
+            const W = 900, H = 1280;
             const canvas = document.createElement('canvas');
             canvas.width = W; canvas.height = H;
             const ctx = canvas.getContext('2d');
 
-            const g = ctx.createLinearGradient(0, 0, 0, H);
-            g.addColorStop(0, '#ffe3ec');
-            g.addColorStop(0.45, '#fff6e9');
-            g.addColorStop(1, '#dff3ef');
-            ctx.fillStyle = g;
+            const GOLD = '#b08d3f', GOLD_D = '#8a6a24', INK = '#3a2f25', MUT = '#8a7a68';
+            const RAR_COLOR = { common: '#9a9184', uncommon: '#2f9e94', rare: '#4a86c8', legendary: '#c9a227' };
+
+            // ---- 背景：米白暖调 + 顶部柔光 + 纸纹噪点 + 对角高光 ----
+            const bg = ctx.createLinearGradient(0, 0, 0, H);
+            bg.addColorStop(0, '#fdf9f0');
+            bg.addColorStop(0.55, '#f8edd9');
+            bg.addColorStop(1, '#f1e1c8');
+            ctx.fillStyle = bg;
             ctx.fillRect(0, 0, W, H);
+            const glow = ctx.createRadialGradient(W / 2, 60, 20, W / 2, 60, 520);
+            glow.addColorStop(0, 'rgba(255,245,220,.9)');
+            glow.addColorStop(1, 'rgba(255,245,220,0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, W, H);
+            ctx.save();
+            for (let i = 0; i < 260; i++) {
+                ctx.fillStyle = 'rgba(120,95,60,' + (0.015 + Math.random() * 0.02).toFixed(3) + ')';
+                ctx.fillRect(Math.random() * W, Math.random() * H, 1.2, 1.2);
+            }
+            ctx.restore();
+            ctx.save();
+            ctx.globalAlpha = 0.05;
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.moveTo(0, H); ctx.lineTo(W * 0.28, H); ctx.lineTo(W * 0.75, 0); ctx.lineTo(W * 0.47, 0);
+            ctx.closePath(); ctx.fill();
+            ctx.restore();
 
-            ctx.globalAlpha = 0.25;
-            ctx.fillStyle = '#ffd3e0';
-            ctx.beginPath(); ctx.arc(90, 90, 90, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#b9e8e2';
-            ctx.beginPath(); ctx.arc(W - 70, H - 120, 110, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#ffe9b0';
-            ctx.beginPath(); ctx.arc(W - 90, 70, 55, 0, Math.PI * 2); ctx.fill();
-            ctx.globalAlpha = 1;
+            // ---- 双线金框 + 四角饰线 ----
+            rr(ctx, 34, 34, W - 68, H - 68, 30);
+            ctx.strokeStyle = GOLD; ctx.lineWidth = 2.4; ctx.stroke();
+            rr(ctx, 46, 46, W - 92, H - 92, 22);
+            ctx.strokeStyle = 'rgba(176,141,63,.38)'; ctx.lineWidth = 1.4; ctx.stroke();
+            ctx.strokeStyle = GOLD; ctx.lineWidth = 2.4;
+            const C = 46, L = 26;
+            const corners = [[C, C, 1, 1], [W - C, C, -1, 1], [C, H - C, 1, -1], [W - C, H - C, -1, -1]];
+            corners.forEach(([x, y, dx, dy]) => {
+                ctx.beginPath();
+                ctx.moveTo(x + dx * L, y);
+                ctx.lineTo(x, y);
+                ctx.lineTo(x, y + dy * L);
+                ctx.stroke();
+            });
 
-            ctx.fillStyle = 'rgba(255,255,255,.9)';
-            roundRect(ctx, 40, 70, W - 80, H - 160, 26);
-            ctx.fill();
-            ctx.strokeStyle = 'rgba(224,87,75,.35)';
-            ctx.lineWidth = 2;
-            roundRect(ctx, 40, 70, W - 80, H - 160, 26);
-            ctx.stroke();
+            // ---- 页眉 ----
+            ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+            const eyebrow = '臻 辉 班 · ZHENHUI ARCHIVE';
+            ctx.font = '700 22px Georgia, "PingFang SC", sans-serif';
+            ctx.fillStyle = GOLD_D;
+            let ew = 0;
+            for (const ch of eyebrow) ew += ctx.measureText(ch).width + 7;
+            let ex = W / 2 - ew / 2;
+            for (const ch of eyebrow) { ctx.fillText(ch, ex, 152); ex += ctx.measureText(ch).width + 7; }
 
-            ctx.textAlign = 'center';
-            ctx.fillStyle = '#c2423a';
-            ctx.font = '800 40px "PingFang SC","Microsoft YaHei",sans-serif';
-            ctx.fillText('抓网管机 · 战利品图鉴', W / 2, 148);
+            const title = '抓网管机 · 战利品图鉴';
+            ctx.font = '800 54px "PingFang SC","Microsoft YaHei",serif';
+            const tg = ctx.createLinearGradient(0, 196, W, 240);
+            tg.addColorStop(0, GOLD_D); tg.addColorStop(0.5, '#d4af37'); tg.addColorStop(1, GOLD_D);
+            ctx.fillStyle = tg;
+            ctx.shadowColor = 'rgba(120,90,30,.22)'; ctx.shadowOffsetY = 2;
+            ctx.fillText(title, W / 2, 224);
+            ctx.shadowOffsetY = 0;
 
-            ctx.strokeStyle = 'rgba(224,87,75,.4)';
-            ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.moveTo(90, 176); ctx.lineTo(W - 90, 176); ctx.stroke();
+            // 分隔线 + 菱形
+            ctx.strokeStyle = 'rgba(176,141,63,.55)'; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.moveTo(150, 260); ctx.lineTo(W - 150, 260); ctx.stroke();
+            ctx.fillStyle = GOLD;
+            ctx.save(); ctx.translate(W / 2, 260); ctx.rotate(Math.PI / 4);
+            ctx.fillRect(-5, -5, 10, 10); ctx.restore();
 
+            // 日期
             const now = new Date();
-            const dateStr = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
-            ctx.fillStyle = '#a08a78';
+            const week = ['日', '一', '二', '三', '四', '五', '六'][now.getDay()];
+            const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 · 星期${week}`;
             ctx.font = '22px "PingFang SC",sans-serif';
-            ctx.fillText(dateStr, W / 2, 216);
+            ctx.fillStyle = MUT;
+            ctx.fillText(dateStr + ' · CLAW ARCHIVE', W / 2, 300);
 
-            const ids = Object.keys(caught);
-            if (!ids.length) {
-                ctx.fillStyle = '#b0a090';
-                ctx.font = '26px "PingFang SC",sans-serif';
-                ctx.fillText('还没有夹到网管，快去搞一下～', W / 2, 480);
+            // ---- 收集陈列 ----
+            const order = Object.keys(caught).map(Number).sort((a, b) => a - b);
+            if (!order.length) {
+                ctx.fillStyle = 'rgba(90,74,58,.6)';
+                ctx.font = '28px "PingFang SC",sans-serif';
+                ctx.fillText('还没有夹到网管，快去搞一下～', W / 2, 640);
             } else {
-                const cols = 4, boxW = (W - 120) / cols;
-                const startY = 280;
-                const order = Object.keys(PRIZE_MAP).map(Number).filter(id => caught[id]);
+                const cols = 3, gap = 18, boxW = (W - 160 - gap * 2) / 3, boxH = 212, startY = 352, rowH = boxH + gap;
                 order.forEach((id, i) => {
                     const p = PRIZE_MAP[id];
                     const col = i % cols, row = Math.floor(i / cols);
-                    const cx = 60 + boxW * (col + 0.5);
-                    const cy = startY + 170 * row + 60;
-                    ctx.fillStyle = 'rgba(0,0,0,.06)';
-                    ctx.beginPath(); ctx.ellipse(cx, cy + 46, 34, 8, 0, 0, Math.PI * 2); ctx.fill();
+                    const x = 80 + col * (boxW + gap);
+                    const y = startY + row * rowH;
+                    // 卡片阴影 + 卡片底
+                    ctx.fillStyle = 'rgba(120,95,60,.10)';
+                    rr(ctx, x + 2, y + 5, boxW, boxH, 18); ctx.fill();
+                    ctx.fillStyle = 'rgba(255,255,255,.88)';
+                    rr(ctx, x, y, boxW, boxH, 18); ctx.fill();
+                    ctx.strokeStyle = 'rgba(176,141,63,.4)'; ctx.lineWidth = 1.5;
+                    rr(ctx, x, y, boxW, boxH, 18); ctx.stroke();
+                    // 圆框徽章
+                    const tx = x + boxW / 2, ty = y + 70;
+                    ctx.fillStyle = '#f8f0e0';
+                    ctx.beginPath(); ctx.arc(tx, ty, 50, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = 'rgba(176,141,63,.5)'; ctx.lineWidth = 1.5;
+                    ctx.beginPath(); ctx.arc(tx, ty, 50, 0, Math.PI * 2); ctx.stroke();
                     const im = prizeImages[p.id];
                     if (im && im.complete && im.naturalWidth > 0) {
-                        ctx.drawImage(im, cx - 36, cy - 42, 72, 72);
+                        ctx.save();
+                        ctx.beginPath(); ctx.arc(tx, ty, 46, 0, Math.PI * 2); ctx.clip();
+                        ctx.drawImage(im, tx - 46, ty - 46, 92, 92);
+                        ctx.restore();
                     } else {
-                        ctx.font = '56px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                        ctx.fillText(p.emoji, cx, cy);
+                        ctx.font = '52px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                        ctx.fillText(p.emoji, tx, ty + 2);
                     }
-                    ctx.fillStyle = '#5a4a3a';
-                    ctx.font = '700 22px "PingFang SC",sans-serif';
+                    // 名称
                     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-                    ctx.fillText(p.name, cx, cy + 78);
-                    ctx.fillStyle = '#a08a78';
-                    ctx.font = '18px "PingFang SC",sans-serif';
-                    ctx.fillText(`${RARITY_CN[p.rarity]} ×${caught[id]}`, cx, cy + 108);
+                    ctx.fillStyle = INK;
+                    ctx.font = '800 24px "PingFang SC",sans-serif';
+                    ctx.fillText(p.name, tx, y + boxH - 66);
+                    // 稀有度 + 数量徽章
+                    const tag = `${RARITY_CN[p.rarity]} ×${caught[id]}`;
+                    ctx.font = '700 17px "PingFang SC",sans-serif';
+                    const tw = ctx.measureText(tag).width + 34;
+                    const tagX = tx - tw / 2, tagY = y + boxH - 34, tagH = 28;
+                    ctx.fillStyle = RAR_COLOR[p.rarity] || '#9a9184';
+                    rr(ctx, tagX, tagY - tagH / 2, tw, tagH, 14); ctx.fill();
+                    ctx.fillStyle = '#fff';
+                    ctx.fillText(tag, tx, tagY + 6);
                 });
             }
 
+            // ---- 进度 ----
             const n = caughtTypes.size, total = PRIZES.length;
-            const barW = W - 200, bx = (W - barW) / 2, by = H - 190;
-            ctx.fillStyle = 'rgba(0,0,0,.08)';
-            roundRect(ctx, bx, by, barW, 16, 8); ctx.fill();
-            ctx.fillStyle = '#e0574b';
-            if (n > 0) { roundRect(ctx, bx, by, barW * (n / total), 16, 8); ctx.fill(); }
-            ctx.fillStyle = '#c2423a';
-            ctx.font = '700 24px "PingFang SC",sans-serif';
-            ctx.fillText(`已集齐 ${n} / ${total}`, W / 2, by - 20);
-
+            const barW = 620, bx = (W - barW) / 2, by = 1160, bh = 22;
             if (n >= total) {
-                ctx.fillStyle = '#f2b53d';
-                ctx.font = '800 30px "PingFang SC",sans-serif';
-                ctx.fillText('🎉 全收集达成！夹网管之王！', W / 2, H - 120);
+                ctx.fillStyle = GOLD;
+                rr(ctx, bx, 1052, barW, 46, 23); ctx.fill();
+                ctx.fillStyle = '#fff';
+                ctx.font = '800 24px "PingFang SC",sans-serif';
+                ctx.fillText('🎉 全收集达成 · 夹网管之王 🎉', W / 2, 1084);
+            }
+            ctx.fillStyle = INK;
+            ctx.font = '700 28px "PingFang SC",sans-serif';
+            ctx.fillText(`已集齐 ${n} / ${total}`, W / 2, by - 24);
+            ctx.fillStyle = 'rgba(0,0,0,.08)';
+            rr(ctx, bx, by, barW, bh, 11); ctx.fill();
+            if (n > 0) {
+                const fg = ctx.createLinearGradient(bx, 0, bx + barW, 0);
+                fg.addColorStop(0, '#d4af37'); fg.addColorStop(1, '#e0574b');
+                ctx.fillStyle = fg;
+                rr(ctx, bx, by, barW * (n / total), bh, 11); ctx.fill();
+            }
+            ctx.strokeStyle = 'rgba(176,141,63,.25)';
+            ctx.lineWidth = 1;
+            for (let k = 1; k < total; k++) {
+                const tx2 = bx + barW * (k / total);
+                ctx.beginPath(); ctx.moveTo(tx2, by + 3); ctx.lineTo(tx2, by + bh - 3); ctx.stroke();
             }
 
-            ctx.fillStyle = 'rgba(160,138,120,.7)';
+            // ---- 页脚 ----
+            ctx.strokeStyle = 'rgba(176,141,63,.35)'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(120, 1212); ctx.lineTo(W - 120, 1212); ctx.stroke();
+            ctx.fillStyle = 'rgba(138,122,104,.8)';
             ctx.font = '18px "PingFang SC",sans-serif';
-            ctx.fillText('Made with ❤ 抓网管机 · 快乐出品', W / 2, H - 70);
+            ctx.fillText('© 臻辉班 ｜ 抓网管机 · 快乐出品', W / 2, 1232);
 
             const dataUrl = canvas.toDataURL('image/png');
             const a = document.createElement('a');
@@ -1356,6 +1583,7 @@
             ctx.arcTo(x, y, x + w, y, r);
             ctx.closePath();
         }
+        function rr(ctx, x, y, w, h, r) { roundRect(ctx, x, y, w, h, r); }
 
         // ============================================
         // 音效开关 & 首次交互解锁
