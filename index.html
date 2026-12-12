@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#07090e">
-    <meta name="description" content="臻辉班 2028 · 抓娃娃机：一台有黄铜、玻璃和深夜灯光的抓娃娃机。8 位网管 + 8 位班长，等你来夹。">
-    <meta property="og:title" content="抓娃娃机 · 臻辉班 2028">
+    <meta name="description" content="臻辉班 2028 · 抓网管机：一台有黄铜、玻璃和深夜灯光的抓网管机。8 位网管 + 8 位班长，等你来夹。">
+    <meta property="og:title" content="抓网管机 · 臻辉班 2028">
     <meta property="og:description" content="深夜街机 × 黄铜玻璃。8 位网管 + 8 位班长，共 16 位娃娃等你来夹。">
     <meta property="og:type" content="website">
     <meta property="og:image" content="screenshot.png">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23090b10' stroke='%23d7b46d' stroke-width='2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23d7b46d'%3E%E8%87%BB%3C/text%3E%3C/svg%3E">
-    <title>抓娃娃机 · 臻辉班 2028</title>
+    <title>抓网管机 · 臻辉班 2028</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         :root {
@@ -602,7 +602,7 @@
         .celebrate-close:active { transform: translateY(3px); box-shadow: 0 1px 0 #b97c14, 0 3px 8px rgba(224,154,31,.3); }
 
         /* ============ 手机端 / 矮屏：整页适配视口高度 ============ */
-        @media (max-width: 600px), (max-height: 800px) {
+        @media (max-width: 600px) {
             body { height: 100dvh; min-height: 100dvh; overflow: hidden; padding-bottom: 0; }
             .stage {
                 height: 100dvh; max-width: 460px; margin: 0 auto;
@@ -1557,6 +1557,265 @@
             }
         }
 
+        /* ---------- 2026-12 polish: desktop scroll, bigger faces, large guide ---------- */
+        @media (min-width: 1024px) {
+            html, body {
+                height: auto;
+                min-height: 100svh;
+                overflow-y: auto;
+            }
+            .app-shell {
+                height: auto;
+            }
+        }
+
+        /* short desktop: keep the whole cabinet + rail visible without clipping */
+        @media (min-width: 1024px) and (max-height: 820px) {
+            :root {
+                --case-h: clamp(250px, 34vh, 300px);
+            }
+            .topbar {
+                padding-top: 10px;
+            }
+            .brand-mark {
+                width: 42px;
+                height: 42px;
+                font-size: 19px;
+            }
+            .brand-name {
+                font-size: 22px;
+            }
+            .app-shell {
+                padding: 10px 0 18px;
+            }
+            .arcade-heading {
+                padding-bottom: 7px;
+                margin-bottom: 10px;
+            }
+            .machine-top {
+                padding: 10px 18px 8px;
+            }
+            .sign .cn {
+                font-size: 30px;
+            }
+            .led-display {
+                margin-top: 7px;
+                padding: 5px 10px;
+            }
+            .machine-body {
+                padding: 8px 12px 10px;
+            }
+            .console {
+                margin-top: 6px;
+                padding: 8px 12px;
+            }
+            .joystick {
+                width: 74px;
+                height: 74px;
+            }
+            .joystick-well {
+                width: 47px;
+                height: 47px;
+            }
+            .joystick-knob {
+                width: 35px;
+                height: 35px;
+            }
+            .grab-btn {
+                width: 74px;
+                height: 74px;
+                font-size: 20px;
+            }
+            .side-rail {
+                gap: 10px;
+            }
+            .rail-card {
+                padding: 14px 16px;
+            }
+            .collection .shelf {
+                max-height: 255px;
+            }
+            .collection-note {
+                margin-top: 8px;
+            }
+            .howto .steps {
+                gap: 8px;
+            }
+            .steps span {
+                font-size: 10px;
+            }
+            .rail-note {
+                margin-top: 9px;
+            }
+        }
+
+        .prize img {
+            width: 60px;
+            height: 60px;
+        }
+        .si-thumb {
+            width: 48px;
+            height: 48px;
+        }
+        .shelf-item {
+            grid-template-columns: 48px minmax(0, 1fr) auto;
+        }
+        .celebrate-prizes img {
+            width: 42px;
+            height: 42px;
+        }
+        @media (max-width: 1023px) {
+            .prize img {
+                width: clamp(44px, 12vw, 49px);
+                height: clamp(44px, 12vw, 49px);
+            }
+        }
+
+        /* large first-visit guide */
+        .mobile-guide:not([hidden]) {
+            position: fixed;
+            inset: 0;
+            z-index: 400;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            height: auto;
+            padding: 24px;
+            border: 0;
+            border-radius: 0;
+            background: rgba(3, 5, 8, 0.74);
+            box-shadow: none;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .guide-card {
+            position: relative;
+            width: min(540px, 100%);
+            max-height: calc(100svh - 32px);
+            overflow-y: auto;
+            padding: 38px 38px 30px;
+            border: 1px solid rgba(215, 180, 109, 0.48);
+            border-radius: 22px;
+            background:
+                radial-gradient(ellipse at 50% 0, rgba(215, 180, 109, 0.16), transparent 54%),
+                linear-gradient(160deg, #181a1d 0%, #0b0d10 100%);
+            box-shadow: 0 34px 90px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+        .guide-card::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(215, 180, 109, 0.12);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+        .guide-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 2;
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(215, 180, 109, 0.2);
+            border-radius: 50%;
+            color: rgba(238, 227, 207, 0.66);
+            background: rgba(255, 255, 255, 0.035);
+            font: 300 23px/1 Georgia, serif;
+            cursor: pointer;
+        }
+        .guide-close:hover {
+            color: var(--cream);
+            border-color: rgba(215, 180, 109, 0.5);
+        }
+        .guide-kicker {
+            margin-bottom: 12px;
+            color: var(--gold);
+            font-family: var(--mono);
+            font-size: 9px;
+            letter-spacing: 0.2em;
+        }
+        .guide-title {
+            margin: 0 0 12px;
+            color: var(--cream);
+            font: 500 32px/1.15 var(--display);
+            letter-spacing: 0.06em;
+        }
+        .guide-text {
+            margin: 0;
+            color: rgba(238, 227, 207, 0.64);
+            font-size: 13px;
+            line-height: 1.85;
+        }
+        .guide-text strong {
+            color: var(--gold);
+            font-weight: 500;
+        }
+        .guide-steps {
+            display: grid;
+            gap: 10px;
+            margin: 22px 0 24px;
+        }
+        .guide-step {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 14px;
+            border: 1px solid rgba(215, 180, 109, 0.16);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.025);
+        }
+        .guide-step b {
+            flex: 0 0 auto;
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(215, 180, 109, 0.36);
+            border-radius: 50%;
+            color: var(--gold);
+            font-family: var(--mono);
+            font-size: 10px;
+            font-weight: 500;
+        }
+        .guide-step span {
+            color: rgba(238, 227, 207, 0.76);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        .guide-start {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid rgba(215, 180, 109, 0.55);
+            border-radius: 9px;
+            color: #1a150c;
+            background: linear-gradient(180deg, #e3c88f, #a77c35);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            cursor: pointer;
+        }
+        @media (max-width: 600px) {
+            .mobile-guide:not([hidden]) {
+                padding: 14px;
+            }
+            .guide-card {
+                padding: 30px 22px 22px;
+                border-radius: 18px;
+            }
+            .guide-title {
+                font-size: 26px;
+            }
+            .guide-text {
+                font-size: 12px;
+            }
+            .guide-step {
+                padding: 10px 11px;
+            }
+            .guide-step span {
+                font-size: 11px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1572,7 +1831,7 @@
             <div class="brand-mark">臻</div>
             <div class="brand-copy">
                 <span class="brand-kicker">ZHENHUI CLASS · SINCE 2028</span>
-                <span class="brand-name">抓娃娃机 <em>CLAW DEPT.</em></span>
+                <span class="brand-name">抓网管机 <em>CLAW DEPT.</em></span>
             </div>
         </div>
         <div class="topbar-actions">
@@ -1613,7 +1872,7 @@
                                 <span class="light-dot"></span><span class="light-dot"></span>
                             </div>
                             <div class="sign">
-                                <div class="cn">抓娃娃机</div>
+                                <div class="cn">抓网管机</div>
                                 <div class="en">CLAW MACHINE</div>
                             </div>
                             <div class="led-display" id="led">READY · 欢迎光临</div>
@@ -1718,16 +1977,19 @@
 
     <div class="hint-text" id="hintText">拖动摇杆移动爪爪 · 对准娃娃按「抓」</div>
 
-    <div class="mobile-guide" id="mobileGuide" role="dialog" aria-label="新手教程" hidden>
-        <span class="guide-arrow" aria-hidden="true"></span>
-        <button class="guide-close" id="guideClose" type="button" aria-label="关闭教程">&times;</button>
-        <div class="guide-kicker">NEW PLAYER / QUICK START</div>
-        <h3 class="guide-title">先认一下这台机器</h3>
-        <p class="guide-text">右上角的「战利品」是收藏入口。拖动左侧摇杆瞄准，按红色「抓」就能开始。</p>
-        <div class="guide-points">
-            <span>01 摇杆</span><span>02 抓取</span><span>03 战利品</span>
+    <div class="mobile-guide" id="mobileGuide" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+        <div class="guide-card">
+            <button class="guide-close" id="guideClose" type="button" aria-label="关闭教程">&times;</button>
+            <div class="guide-kicker">NEW PLAYER / QUICK START</div>
+            <h3 class="guide-title" id="guideTitle">先认一下这台机器</h3>
+            <p class="guide-text">这是一台装满 <strong>8 位网管 + 8 位班长</strong> 的抓网管机。先看三步，再开始夹。</p>
+            <div class="guide-steps">
+                <div class="guide-step"><b>01</b><span>拖动左侧摇杆，左右移动爪子。</span></div>
+                <div class="guide-step"><b>02</b><span>对准喜欢的娃娃，按下红色「抓」。</span></div>
+                <div class="guide-step"><b>03</b><span>夹到的娃娃会进入右侧战利品收藏。</span></div>
+            </div>
+            <button class="guide-start" id="guideStart" type="button">开始抓</button>
         </div>
-        <button class="guide-start" id="guideStart" type="button">开始抓</button>
     </div>
 
     <!-- 全收集庆祝大弹窗 -->
@@ -1787,9 +2049,12 @@
         let sway = 0;
         let restockTimer = null;
         let restockEndTime = 0;
+        let physicsRaf = null;
+        let physicsWaiters = [];
+        let physicsStillFrames = 0;
 
         // 娃娃碰撞箱边长 & 出货口预留宽度（px，橱窗内）
-        const PRIZE_BOX = 40;
+        const PRIZE_BOX = 54;
         const CHUTE_W = 46;
         function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
         function caseW() { return caseEl.clientWidth; }
@@ -1826,8 +2091,8 @@
         const mobileGuide = document.getElementById('mobileGuide');
         const guideClose = document.getElementById('guideClose');
         const guideStart = document.getElementById('guideStart');
-        const GUIDE_KEY = 'zh_claw_guide_v2';
-        const GUIDE_COOKIE = 'zh_claw_guide_seen_v2';
+        const GUIDE_KEY = 'zh_claw_guide_v3';
+        const GUIDE_COOKIE = 'zh_claw_guide_seen_v3';
 
         function setCollectionOpen(open) {
             document.body.classList.toggle('collection-open', !!open);
@@ -1856,7 +2121,7 @@
             markGuideSeen();
         }
         function maybeShowMobileGuide() {
-            if (!mobileGuide || !window.matchMedia('(max-width: 1023px)').matches) return;
+            if (!mobileGuide) return;
             if (guideWasSeen()) return;
             mobileGuide.hidden = false;
             collectionToggle.classList.add('is-guide-target');
@@ -1878,6 +2143,9 @@
         });
         guideClose.addEventListener('click', dismissMobileGuide);
         guideStart.addEventListener('click', dismissMobileGuide);
+        mobileGuide.addEventListener('click', (event) => {
+            if (event.target === mobileGuide) dismissMobileGuide();
+        });
 
         // ============================================
         // 音效 - Web Audio 合成（8-bit 街机风）
@@ -2021,42 +2289,125 @@
             const s = stackPrizeAt(p, lo + Math.random() * Math.max(1, hi - lo));
             p.xPx = s.x; p.yPx = s.y;
         }
-        // 生成娃娃：随机位置 + 碰撞堆叠在底部；补货/开局从箱底涌出
-        function spawnPrizes(surge) {
+        // 所有娃娃共用一套重力 / 碰撞；开局和补货都从柜顶自由落下
+        function wakePhysics() {
+            if (physicsRaf) return;
+            physicsStillFrames = 0;
+            physicsRaf = requestAnimationFrame(() => physicsStep(0));
+        }
+        function physicsStep(frame) {
+            const w = caseW(), h = caseH(), box = PRIZE_BOX;
+            const floorY = h - 5 - box / 2;
+            const leftWall = box / 2 + 4;
+            const rightWall = w - CHUTE_W - box / 2 - 4;
+            const gravity = 0.55, restitution = 0.32, friction = 0.90;
+            const collideR = box * 0.90;
+            let moving = false;
+
+            for (const q of PRIZES) {
+                if (q.caught || !q.placed || !q.el) continue;
+                q.vy = (q.vy || 0) + gravity;
+                q.xPx += q.vx || 0;
+                q.yPx += q.vy;
+                if (q.yPx > floorY) {
+                    q.yPx = floorY;
+                    if (Math.abs(q.vy) > 1.8) {
+                        q.vy = -q.vy * restitution;
+                        moving = true;
+                    } else {
+                        q.vy = 0;
+                    }
+                    q.vx *= friction;
+                }
+                if (q.xPx < leftWall) { q.xPx = leftWall; q.vx = Math.abs(q.vx) * restitution; }
+                if (q.xPx > rightWall) { q.xPx = rightWall; q.vx = -Math.abs(q.vx) * restitution; }
+                if (Math.abs(q.vx) > 0.08 || Math.abs(q.vy) > 0.08) moving = true;
+            }
+
+            for (let i = 0; i < PRIZES.length; i++) {
+                const a = PRIZES[i];
+                if (a.caught || !a.placed || !a.el) continue;
+                for (let j = i + 1; j < PRIZES.length; j++) {
+                    const b = PRIZES[j];
+                    if (b.caught || !b.placed || !b.el) continue;
+                    const dx = b.xPx - a.xPx;
+                    const dy = b.yPx - a.yPx;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < collideR && dist > 0.01) {
+                        const nx = dx / dist, ny = dy / dist;
+                        const overlap = (collideR - dist) / 2;
+                        a.xPx -= nx * overlap;
+                        a.yPx -= ny * overlap;
+                        b.xPx += nx * overlap;
+                        b.yPx += ny * overlap;
+                        const dvx = (b.vx || 0) - (a.vx || 0);
+                        const dvy = (b.vy || 0) - (a.vy || 0);
+                        const dot = dvx * nx + dvy * ny;
+                        if (dot < 0) {
+                            const impulse = dot * 0.85;
+                            a.vx += nx * impulse;
+                            a.vy += ny * impulse;
+                            b.vx -= nx * impulse;
+                            b.vy -= ny * impulse;
+                        }
+                        moving = true;
+                    }
+                }
+            }
+
+            for (const q of PRIZES) {
+                if (!q.el || !q.placed || q.caught) continue;
+                q.xPx = clamp(q.xPx, leftWall, rightWall);
+                q.yPx = Math.min(q.yPx, floorY);
+                q.el.style.left = (q.xPx / w * 100) + '%';
+                q.el.style.top = (q.yPx / h * 100) + '%';
+            }
+
+            if (!moving) physicsStillFrames++; else physicsStillFrames = 0;
+            if (physicsStillFrames >= 8 || frame >= 420) {
+                PRIZES.forEach(q => { q.vx = 0; q.vy = 0; });
+                physicsRaf = null;
+                const waiters = physicsWaiters;
+                physicsWaiters = [];
+                waiters.forEach(resolve => resolve());
+                return;
+            }
+            physicsRaf = requestAnimationFrame(() => physicsStep(frame + 1));
+        }
+
+        // 生成娃娃：全部从玻璃柜上方落下，由同一套碰撞引擎堆叠
+        function spawnPrizes() {
             prizesWrap.innerHTML = '';
-            PRIZES.forEach(p => { p.caught = false; p.placed = true; p.box = PRIZE_BOX; p.xPx = undefined; p.yPx = undefined; });
-            // 随机顺序放置，让堆叠更自然
+            PRIZES.forEach(p => {
+                p.caught = false;
+                p.placed = true;
+                p.box = PRIZE_BOX;
+                p.vx = (Math.random() * 2 - 1);
+                p.vy = 1.5;
+            });
+            const w = caseW(), h = caseH();
+            const lo = PRIZE_BOX * 0.7 + 4;
+            const hi = w - CHUTE_W - PRIZE_BOX * 0.7 - 4;
             const order = PRIZES.slice();
             for (let i = order.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [order[i], order[j]] = [order[j], order[i]];
             }
-            order.forEach(p => placePrize(p));
-            const w = caseW(), h = caseH();
-            PRIZES.forEach((p, i) => {
+            order.forEach((p, i) => {
+                p.xPx = lo + Math.random() * Math.max(1, hi - lo);
+                p.yPx = -PRIZE_BOX - Math.random() * Math.max(50, h * 0.45) - i * 2;
                 const el = document.createElement('div');
                 el.className = 'prize';
                 el.dataset.id = p.id;
                 el.dataset.rarity = p.rarity;
+                el.style.transition = 'none';
                 el.innerHTML = `<img src="${p.image}" alt="${p.name}" draggable="false">`;
                 el.style.left = (p.xPx / w * 100) + '%';
                 el.style.top = (p.yPx / h * 100) + '%';
                 p.el = el;
                 prizesWrap.appendChild(el);
             });
-            // 涌出动画：从箱底冒上来（而不是原地闪现）
-            if (surge !== false) {
-                PRIZES.forEach((p, i) => {
-                    const el = p.el;
-                    el.style.transition = 'none';
-                    el.style.top = '118%';
-                    void el.offsetWidth;
-                    el.style.transition = 'top .6s cubic-bezier(.22,1.35,.36,1)';
-                    el.style.transitionDelay = (i * 0.085) + 's';
-                    el.style.top = (p.yPx / h * 100) + '%';
-                    setTimeout(() => { el.style.transitionDelay = '0s'; }, 1000);
-                });
-            }
+            wakePhysics();
             const back = document.getElementById('caseBack');
             back.querySelectorAll('.stars').forEach(s => s.remove());
             for (let i = 0; i < 6; i++) {
@@ -2070,7 +2421,7 @@
                 back.appendChild(s);
             }
         }
-        spawnPrizes(true);
+        spawnPrizes();
 
         // ============================================
         // 爪子移动 & 钢索
@@ -2283,18 +2634,14 @@
         function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
         function caseH() { return caseEl.clientHeight; }
 
-        // 半路松爪：网管从爪中掉落回箱，带物理碰撞（砸到其他娃娃会有运动和加速度）
+        // 半路松爪：娃娃掉回箱内，交给同一套物理引擎继续碰撞
         // 爪子保持闭合，不打开
         function dropPrizeBack(p, fromXpx, fromYpx) {
             return new Promise((resolve) => {
                 const w = caseW(), h = caseH();
                 const box = PRIZE_BOX;
-                const floorY = h - 5 - box / 2;
                 const leftWall = box / 2 + 4;
                 const rightWall = w - CHUTE_W - box / 2 - 4;
-                // 初始化所有娃娃速度
-                PRIZES.forEach(q => { if (!q.caught && q.placed) { q.vx = q.vx || 0; q.vy = q.vy || 0; } });
-                // 掉落娃娃：从爪子位置出发，给一个向下的初速度和水平随机偏移
                 p.xPx = clamp(fromXpx + (Math.random() * 20 - 10), leftWall, rightWall);
                 p.yPx = fromYpx;
                 p.vx = (Math.random() * 3 - 1.5);
@@ -2306,85 +2653,15 @@
                 el.style.opacity = '1';
                 el.style.left = (p.xPx / w * 100) + '%';
                 el.style.top = (p.yPx / h * 100) + '%';
-                void el.offsetWidth;
-
-                const gravity = 0.55;
-                const restitution = 0.32;
-                const friction = 0.90;
-                const collideR = box * 0.82;
-                let stillFrames = 0;
-                const maxFrames = 360; // 最多 6 秒
-
-                function step(frame) {
-                    let anyMoving = false;
-                    // 更新位置 + 重力
-                    for (const q of PRIZES) {
-                        if (q.caught || !q.placed || !q.el) continue;
-                        q.vy += gravity;
-                        q.xPx += q.vx;
-                        q.yPx += q.vy;
-                        // 地板
-                        if (q.yPx > floorY) {
-                            q.yPx = floorY;
-                            if (Math.abs(q.vy) > 1.8) {
-                                q.vy = -q.vy * restitution;
-                                anyMoving = true;
-                            } else {
-                                q.vy = 0;
-                            }
-                            q.vx *= friction;
-                        }
-                        // 左右墙
-                        if (q.xPx < leftWall) { q.xPx = leftWall; q.vx = Math.abs(q.vx) * restitution; }
-                        if (q.xPx > rightWall) { q.xPx = rightWall; q.vx = -Math.abs(q.vx) * restitution; }
-                        if (Math.abs(q.vx) > 0.08 || Math.abs(q.vy) > 0.08) anyMoving = true;
-                    }
-                    // 娃娃间碰撞
-                    for (let i = 0; i < PRIZES.length; i++) {
-                        const a = PRIZES[i];
-                        if (a.caught || !a.placed || !a.el) continue;
-                        for (let j = i + 1; j < PRIZES.length; j++) {
-                            const b = PRIZES[j];
-                            if (b.caught || !b.placed || !b.el) continue;
-                            const dx = b.xPx - a.xPx;
-                            const dy = b.yPx - a.yPx;
-                            const dist = Math.sqrt(dx * dx + dy * dy);
-                            if (dist < collideR && dist > 0.01) {
-                                const nx = dx / dist, ny = dy / dist;
-                                const overlap = (collideR - dist) / 2;
-                                a.xPx -= nx * overlap;
-                                a.yPx -= ny * overlap;
-                                b.xPx += nx * overlap;
-                                b.yPx += ny * overlap;
-                                const dvx = b.vx - a.vx, dvy = b.vy - a.vy;
-                                const dot = dvx * nx + dvy * ny;
-                                if (dot < 0) {
-                                    const impulse = dot * 0.85;
-                                    a.vx += nx * impulse;
-                                    a.vy += ny * impulse;
-                                    b.vx -= nx * impulse;
-                                    b.vy -= ny * impulse;
-                                    anyMoving = true;
-                                }
-                            }
-                        }
-                    }
-                    // 更新 DOM
-                    for (const q of PRIZES) {
-                        if (!q.el) continue;
-                        q.el.style.left = (q.xPx / w * 100) + '%';
-                        q.el.style.top = (q.yPx / h * 100) + '%';
-                    }
-                    if (!anyMoving) stillFrames++; else stillFrames = 0;
-                    if (stillFrames >= 8 || frame >= maxFrames) {
-                        // 物理结束，清零速度
-                        PRIZES.forEach(q => { q.vx = 0; q.vy = 0; });
-                        resolve();
-                    } else {
-                        requestAnimationFrame(() => step(frame + 1));
-                    }
-                }
-                requestAnimationFrame(() => step(0));
+                let settled = false;
+                const finish = () => {
+                    if (settled) return;
+                    settled = true;
+                    resolve();
+                };
+                physicsWaiters.push(finish);
+                wakePhysics();
+                setTimeout(finish, 4500);
             });
         }
 
@@ -2510,9 +2787,11 @@
             heldPrizeEl.style.top = '62px';
             heldPrizeEl.style.transition = 'opacity .2s ease';
 
-            // 8. 娃娃飞出 → 战利品区
+            // 8. 娃娃飞出 → 战利品区；空出来的位置让其他娃娃继续塌落
             target.caught = true;
+            target.placed = false;
             target.el.remove();
+            wakePhysics();
             Sfx.pop().catch(() => {});
             flyPrizeToShelf(target);
 
@@ -2703,7 +2982,7 @@
             let ex = W / 2 - ew / 2;
             for (const ch of eyebrow) { ctx.fillText(ch, ex, 152); ex += ctx.measureText(ch).width + 7; }
 
-            const title = '抓娃娃机 · 战利品图鉴';
+            const title = '抓网管机 · 战利品图鉴';
             ctx.font = '800 54px "PingFang SC","Microsoft YaHei",serif';
             const tg = ctx.createLinearGradient(0, 196, W, 240);
             tg.addColorStop(0, GOLD_D); tg.addColorStop(0.5, '#d4af37'); tg.addColorStop(1, GOLD_D);
@@ -2752,15 +3031,15 @@
                     // 圆框徽章
                     const tx = x + boxW / 2, ty = y + 58;
                     ctx.fillStyle = '#f8f0e0';
-                    ctx.beginPath(); ctx.arc(tx, ty, 34, 0, Math.PI * 2); ctx.fill();
+                    ctx.beginPath(); ctx.arc(tx, ty, 36, 0, Math.PI * 2); ctx.fill();
                     ctx.strokeStyle = 'rgba(176,141,63,.5)'; ctx.lineWidth = 1.5;
-                    ctx.beginPath(); ctx.arc(tx, ty, 34, 0, Math.PI * 2); ctx.stroke();
+                    ctx.beginPath(); ctx.arc(tx, ty, 36, 0, Math.PI * 2); ctx.stroke();
                     const im = prizeImages[p.id];
                     if (im && im.complete && im.naturalWidth > 0) {
                         ctx.save();
-                        ctx.beginPath(); ctx.arc(tx, ty, 31, 0, Math.PI * 2); ctx.clip();
+                        ctx.beginPath(); ctx.arc(tx, ty, 33, 0, Math.PI * 2); ctx.clip();
                         const iw = im.naturalWidth, ih = im.naturalHeight;
-                        const sc = Math.min(62 / iw, 62 / ih);
+                        const sc = Math.min(70 / iw, 70 / ih);
                         const dw = iw * sc, dh = ih * sc;
                         ctx.drawImage(im, tx - dw / 2, ty - dh / 2, dw, dh);
                         ctx.restore();
@@ -2820,12 +3099,12 @@
             ctx.beginPath(); ctx.moveTo(120, 1212); ctx.lineTo(W - 120, 1212); ctx.stroke();
             ctx.fillStyle = 'rgba(138,122,104,.8)';
             ctx.font = '18px "PingFang SC",sans-serif';
-            ctx.fillText('© 臻辉班 ｜ 抓娃娃机 · 快乐出品', W / 2, 1232);
+            ctx.fillText('© 臻辉班 ｜ 抓网管机 · 快乐出品', W / 2, 1232);
 
             const dataUrl = canvas.toDataURL('image/png');
             const a = document.createElement('a');
             a.href = dataUrl;
-            a.download = `抓娃娃机战利品卡_${dateStr}.png`;
+            a.download = `抓网管机战利品卡_${dateStr}.png`;
             document.body.appendChild(a);
             a.click();
             a.remove();
