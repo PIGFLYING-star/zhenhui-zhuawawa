@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#07090e">
-    <meta name="description" content="臻辉班 2028 · 抓网管机：一台有黄铜、玻璃和深夜灯光的抓娃娃机。">
-    <meta property="og:title" content="抓网管机 · 臻辉班 2028">
-    <meta property="og:description" content="深夜街机 × 黄铜玻璃。8 位网管，等你来夹。">
+    <meta name="description" content="臻辉班 2028 · 抓娃娃机：一台有黄铜、玻璃和深夜灯光的抓娃娃机。8 位网管 + 8 位班长，等你来夹。">
+    <meta property="og:title" content="抓娃娃机 · 臻辉班 2028">
+    <meta property="og:description" content="深夜街机 × 黄铜玻璃。8 位网管 + 8 位班长，共 16 位娃娃等你来夹。">
     <meta property="og:type" content="website">
     <meta property="og:image" content="screenshot.png">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23090b10' stroke='%23d7b46d' stroke-width='2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23d7b46d'%3E%E8%87%BB%3C/text%3E%3C/svg%3E">
-    <title>抓网管机 · 臻辉班 2028</title>
+    <title>抓娃娃机 · 臻辉班 2028</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         :root {
@@ -1572,13 +1572,13 @@
             <div class="brand-mark">臻</div>
             <div class="brand-copy">
                 <span class="brand-kicker">ZHENHUI CLASS · SINCE 2028</span>
-                <span class="brand-name">抓网管机 <em>CLAW DEPT.</em></span>
+                <span class="brand-name">抓娃娃机 <em>CLAW DEPT.</em></span>
             </div>
         </div>
         <div class="topbar-actions">
             <span class="online-status"><i></i> CABINET 08</span>
             <button class="mobile-collection-btn" id="collectionToggle" type="button" aria-controls="collectionPanel" aria-expanded="false">
-                <span>战利品</span><b id="mobileCollectCount">0/8</b>
+                <span>战利品</span><b id="mobileCollectCount">0/16</b>
             </button>
             <button class="sound-toggle" id="soundToggle" title="开启/关闭音效" aria-label="开启或关闭音效">
                 <svg class="sound-on" viewBox="0 0 24 24">
@@ -1594,7 +1594,7 @@
     <main class="app-shell">
         <div class="arcade-heading">
             <span>THE CLAW ARCADE</span>
-            <span>CABINET NO. 08 / 08 PIECES</span>
+            <span>CABINET NO. 08 / 16 PIECES</span>
         </div>
 
         <section class="arcade-layout">
@@ -1613,7 +1613,7 @@
                                 <span class="light-dot"></span><span class="light-dot"></span>
                             </div>
                             <div class="sign">
-                                <div class="cn">抓网管机</div>
+                                <div class="cn">抓娃娃机</div>
                                 <div class="en">CLAW MACHINE</div>
                             </div>
                             <div class="led-display" id="led">READY · 欢迎光临</div>
@@ -1652,7 +1652,7 @@
                             <!-- 操控台 -->
                             <div class="console">
                                 <div class="coin-box">
-                                    <div class="coin-count"><span class="coin-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#f2b53d" stroke="#c9941a" stroke-width="1.5"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#c9941a" stroke-width="1.2"/><text x="12" y="16" text-anchor="middle" font-size="9" font-weight="800" fill="#8a6a1a">¥</text></svg></span> × <span id="coinNum">8</span></div>
+                                    <div class="coin-count"><span class="coin-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#f2b53d" stroke="#c9941a" stroke-width="1.5"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#c9941a" stroke-width="1.2"/><text x="12" y="16" text-anchor="middle" font-size="9" font-weight="800" fill="#8a6a1a">¥</text></svg></span> × <span id="coinNum">16</span></div>
                                     <div class="coin-slot" id="coinSlot">
                                         <span class="slot-label" id="slotLabel">投币</span>
                                     </div>
@@ -1674,9 +1674,9 @@
 
             <aside class="side-rail">
                 <section class="rail-card collection" id="collectionPanel">
-                    <div class="rail-kicker"><span>YOUR COLLECTION</span><span>08 PIECES</span></div>
+                    <div class="rail-kicker"><span>YOUR COLLECTION</span><span>16 PIECES</span></div>
                     <div class="collection-head">
-                        <div class="collection-title">战利品收藏 <span class="c-count" id="collectCount">0/8</span></div>
+                        <div class="collection-title">战利品收藏 <span class="c-count" id="collectCount">0/16</span></div>
                         <div class="collection-actions">
                             <button class="card-btn" id="cardBtn" title="保存战利品卡" aria-label="保存战利品卡">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -1685,15 +1685,15 @@
                         </div>
                     </div>
                     <div class="progress-track"><div class="progress-fill" id="collectProgress"></div></div>
-                    <div class="shelf" id="shelf"><div class="empty-tip">还没有夹到网管，快去搞一下～</div></div>
-                    <div class="full-badge" id="fullBadge">🎉 全收集达成！你就是夹网管之王！ 🎉</div>
-                    <p class="collection-note">每夹到一位网管，这里就会亮起一张收藏卡。</p>
+                    <div class="shelf" id="shelf"><div class="empty-tip">还没有夹到娃娃，快去搞一下～</div></div>
+                    <div class="full-badge" id="fullBadge">🎉 全收集达成！你就是臻辉夹王！ 🎉</div>
+                    <p class="collection-note">每夹到一位娃娃，这里就会亮起一张收藏卡。</p>
                 </section>
 
                 <section class="rail-card howto">
                     <div class="rail-kicker"><span>HOW TO PLAY</span><span>01—03</span></div>
                     <ol class="steps">
-                        <li><b>01</b><span>拖动左侧摇杆，瞄准你想要的网管。</span></li>
+                        <li><b>01</b><span>拖动左侧摇杆，瞄准你想要的娃娃。</span></li>
                         <li><b>02</b><span>按下红色「抓」键，消耗 1 枚游戏币。</span></li>
                         <li><b>03</b><span>抓到后自动出货，点亮你的收藏图鉴。</span></li>
                     </ol>
@@ -1716,7 +1716,7 @@
 
     <div class="collection-backdrop" id="collectionBackdrop"></div>
 
-    <div class="hint-text" id="hintText">拖动摇杆移动爪爪 · 对准网管按「抓」</div>
+    <div class="hint-text" id="hintText">拖动摇杆移动爪爪 · 对准娃娃按「抓」</div>
 
     <div class="mobile-guide" id="mobileGuide" role="dialog" aria-label="新手教程" hidden>
         <span class="guide-arrow" aria-hidden="true"></span>
@@ -1736,7 +1736,7 @@
             <div class="celebrate-glow"></div>
             <div class="celebrate-badge">🏆</div>
             <div class="celebrate-title">全收集达成！</div>
-            <div class="celebrate-sub">你就是夹网管之王</div>
+            <div class="celebrate-sub">你就是臻辉夹王</div>
             <div class="celebrate-prizes" id="celebratePrizes"></div>
             <button class="celebrate-close" id="celebrateClose">太棒了！</button>
         </div>
@@ -1754,11 +1754,19 @@
             { id: 5, emoji: '🐧', name: '粉韵网管',  rarity: 'rare',     x: 0.14, y: 0.70 },
             { id: 6, emoji: '🦖', name: '虚的网管',  rarity: 'rare',     x: 0.37, y: 0.70 },
             { id: 7, emoji: '🦊', name: '酸的网管',  rarity: 'uncommon', x: 0.60, y: 0.70 },
-            { id: 8, emoji: '🌟', name: '蓝精灵网管', rarity: 'legendary', x: 0.84, y: 0.70 }
+            { id: 8, emoji: '🌟', name: '蓝精灵网管', rarity: 'legendary', x: 0.84, y: 0.70 },
+            { id: 9,  emoji: '🧑‍🎓', name: '原色班长',   rarity: 'common',   x: 0.06, y: 0.55, image: 'prizes/monitor-1.webp' },
+            { id: 10, emoji: '🧑‍🎓', name: '红温班长',   rarity: 'common',   x: 0.24, y: 0.55, image: 'prizes/monitor-2.webp' },
+            { id: 11, emoji: '🧑‍🎓', name: '中毒班长',   rarity: 'uncommon', x: 0.42, y: 0.55, image: 'prizes/monitor-3.webp' },
+            { id: 12, emoji: '🧑‍🎓', name: '霓虹班长',   rarity: 'rare',     x: 0.58, y: 0.55, image: 'prizes/monitor-4.webp' },
+            { id: 13, emoji: '🧑‍🎓', name: '粉韵班长',   rarity: 'rare',     x: 0.74, y: 0.55, image: 'prizes/monitor-5.webp' },
+            { id: 14, emoji: '🧑‍🎓', name: '虚空班长',   rarity: 'uncommon', x: 0.90, y: 0.55, image: 'prizes/monitor-6.webp' },
+            { id: 15, emoji: '🧑‍🎓', name: '酸酸班长',   rarity: 'uncommon', x: 0.15, y: 0.40, image: 'prizes/monitor-7.webp' },
+            { id: 16, emoji: '🧑‍🎓', name: '蓝精灵班长', rarity: 'legendary', x: 0.66, y: 0.40, image: 'prizes/monitor-8.webp' }
         ];
-        // 娃娃图片：prizes/prize-1.webp ~ prize-8.webp（原始 PNG 保留在同目录作源文件）
+        // 娃娃图片：8 位网管沿用 prize-1~8，8 位班长使用 monitor-1~8
         // 注意：用文件路径时，战利品卡下载需通过 HTTP 服务器打开（如 python3 -m http.server）
-        PRIZES.forEach(p => { p.image = `prizes/prize-${p.id}.webp`; });
+        PRIZES.forEach(p => { if (!p.image) p.image = `prizes/prize-${p.id}.webp`; });
         const PRIZE_MAP = {}; PRIZES.forEach(p => PRIZE_MAP[p.id] = p);
         const RARITY_CN = { common: '常见', uncommon: '稀有', rare: '珍贵', legendary: '传说' };
 
@@ -1771,7 +1779,7 @@
         });
 
         // 状态
-        let coins = 8;
+        let coins = 16;
         let clawX = 0.5;
         let busy = false;
         let caught = {};
@@ -2217,7 +2225,7 @@
                 setTimeout(() => coinSlot.classList.remove('shake-anim'), 420);
                 updateCoins();
                 setLed('投币成功 · +3 币，继续夹！');
-                flashHint('趁网管在下面营业，偷偷补3枚币给你 🪙');
+                flashHint('趁娃娃在下面营业，偷偷补3枚币给你 🪙');
             } else {
                 Sfx.click().catch(() => {});
                 setLed('已有硬币，直接开夹！');
@@ -2265,7 +2273,7 @@
             caseEl.classList.remove('restock-flash');
             void caseEl.offsetWidth;
             caseEl.classList.add('restock-flash');
-            setLed('补仓完成！网管已上架，继续夹～');
+            setLed('补仓完成！娃娃已上架，继续夹～');
             flashHint('✨ 5秒到，娃娃机已自动补仓！');
         }
 
@@ -2476,7 +2484,7 @@
             if (grabbed && success) {
                 setLed('送往出货口……');
             } else {
-                setLed('没有对准网管，返回中……');
+                setLed('没有对准娃娃，返回中……');
             }
             animateClawX(chuteX);
             await sleep(560);
@@ -2524,7 +2532,7 @@
 
         function successText() {
             const n = caughtTypes.size, total = PRIZES.length;
-            return n >= total ? '全收集达成！你太强啦！' : `已夹到 ${n}/${total} 种网管，继续加油！`;
+            return n >= total ? '全收集达成！你太强啦！' : `已夹到 ${n}/${total} 种娃娃，继续加油！`;
         }
 
         // ============================================
@@ -2695,7 +2703,7 @@
             let ex = W / 2 - ew / 2;
             for (const ch of eyebrow) { ctx.fillText(ch, ex, 152); ex += ctx.measureText(ch).width + 7; }
 
-            const title = '抓网管机 · 战利品图鉴';
+            const title = '抓娃娃机 · 战利品图鉴';
             ctx.font = '800 54px "PingFang SC","Microsoft YaHei",serif';
             const tg = ctx.createLinearGradient(0, 196, W, 240);
             tg.addColorStop(0, GOLD_D); tg.addColorStop(0.5, '#d4af37'); tg.addColorStop(1, GOLD_D);
@@ -2719,83 +2727,86 @@
             ctx.fillStyle = MUT;
             ctx.fillText(dateStr + ' · CLAW ARCHIVE', W / 2, 300);
 
-            // ---- 收集陈列 ----
+            // ---- 收集陈列：4 × 4 图鉴，最多容纳 16 位娃娃 ----
             const order = Object.keys(caught).map(Number).sort((a, b) => a - b);
             if (!order.length) {
                 ctx.fillStyle = 'rgba(90,74,58,.6)';
                 ctx.font = '28px "PingFang SC",sans-serif';
-                ctx.fillText('还没有夹到网管，快去搞一下～', W / 2, 640);
+                ctx.fillText('还没有夹到娃娃，快去搞一下～', W / 2, 640);
             } else {
-                const cols = 3, gap = 18, boxW = (W - 160 - gap * 2) / 3, boxH = 212, startY = 352, rowH = boxH + gap;
+                const cols = 4, gap = 16, marginX = 64;
+                const boxW = (W - marginX * 2 - gap * (cols - 1)) / cols;
+                const boxH = 174, startY = 336, rowH = boxH + 16;
                 order.forEach((id, i) => {
                     const p = PRIZE_MAP[id];
                     const col = i % cols, row = Math.floor(i / cols);
-                    const x = 80 + col * (boxW + gap);
+                    const x = marginX + col * (boxW + gap);
                     const y = startY + row * rowH;
                     // 卡片阴影 + 卡片底
                     ctx.fillStyle = 'rgba(120,95,60,.10)';
-                    rr(ctx, x + 2, y + 5, boxW, boxH, 18); ctx.fill();
+                    rr(ctx, x + 2, y + 5, boxW, boxH, 15); ctx.fill();
                     ctx.fillStyle = 'rgba(255,255,255,.88)';
-                    rr(ctx, x, y, boxW, boxH, 18); ctx.fill();
+                    rr(ctx, x, y, boxW, boxH, 15); ctx.fill();
                     ctx.strokeStyle = 'rgba(176,141,63,.4)'; ctx.lineWidth = 1.5;
-                    rr(ctx, x, y, boxW, boxH, 18); ctx.stroke();
+                    rr(ctx, x, y, boxW, boxH, 15); ctx.stroke();
                     // 圆框徽章
-                    const tx = x + boxW / 2, ty = y + 70;
+                    const tx = x + boxW / 2, ty = y + 58;
                     ctx.fillStyle = '#f8f0e0';
-                    ctx.beginPath(); ctx.arc(tx, ty, 50, 0, Math.PI * 2); ctx.fill();
+                    ctx.beginPath(); ctx.arc(tx, ty, 34, 0, Math.PI * 2); ctx.fill();
                     ctx.strokeStyle = 'rgba(176,141,63,.5)'; ctx.lineWidth = 1.5;
-                    ctx.beginPath(); ctx.arc(tx, ty, 50, 0, Math.PI * 2); ctx.stroke();
+                    ctx.beginPath(); ctx.arc(tx, ty, 34, 0, Math.PI * 2); ctx.stroke();
                     const im = prizeImages[p.id];
                     if (im && im.complete && im.naturalWidth > 0) {
                         ctx.save();
-                        ctx.beginPath(); ctx.arc(tx, ty, 46, 0, Math.PI * 2); ctx.clip();
-                        // 等比缩放居中，不压扁
+                        ctx.beginPath(); ctx.arc(tx, ty, 31, 0, Math.PI * 2); ctx.clip();
                         const iw = im.naturalWidth, ih = im.naturalHeight;
-                        const sc = Math.min(92 / iw, 92 / ih);
+                        const sc = Math.min(62 / iw, 62 / ih);
                         const dw = iw * sc, dh = ih * sc;
                         ctx.drawImage(im, tx - dw / 2, ty - dh / 2, dw, dh);
                         ctx.restore();
                     } else {
-                        ctx.font = '52px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                        ctx.font = '34px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
                         ctx.fillText(p.emoji, tx, ty + 2);
                     }
                     // 名称
                     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
                     ctx.fillStyle = INK;
-                    ctx.font = '800 24px "PingFang SC",sans-serif';
-                    ctx.fillText(p.name, tx, y + boxH - 66);
+                    ctx.font = '800 18px "PingFang SC",sans-serif';
+                    ctx.fillText(p.name, tx, y + boxH - 50);
                     // 稀有度 + 数量徽章
                     const tag = `${RARITY_CN[p.rarity]} ×${caught[id]}`;
-                    ctx.font = '700 17px "PingFang SC",sans-serif';
-                    const tw = ctx.measureText(tag).width + 34;
-                    const tagX = tx - tw / 2, tagY = y + boxH - 34, tagH = 28;
+                    ctx.font = '700 13px "PingFang SC",sans-serif';
+                    const tw = ctx.measureText(tag).width + 24;
+                    const tagX = tx - tw / 2, tagY = y + boxH - 22, tagH = 23;
                     ctx.fillStyle = RAR_COLOR[p.rarity] || '#9a9184';
-                    rr(ctx, tagX, tagY - tagH / 2, tw, tagH, 14); ctx.fill();
+                    rr(ctx, tagX, tagY - tagH / 2, tw, tagH, 12); ctx.fill();
                     ctx.fillStyle = '#fff';
-                    ctx.fillText(tag, tx, tagY + 6);
+                    ctx.fillText(tag, tx, tagY + 5);
                 });
             }
 
             // ---- 进度 ----
             const n = caughtTypes.size, total = PRIZES.length;
-            const barW = 620, bx = (W - barW) / 2, by = 1160, bh = 22;
-            if (n >= total) {
+            const barW = 620, bx = (W - barW) / 2, bh = 18;
+            const full = n >= total;
+            const by = full ? 1184 : 1142;
+            if (full) {
                 ctx.fillStyle = GOLD;
-                rr(ctx, bx, 1052, barW, 46, 23); ctx.fill();
+                rr(ctx, bx, 1088, barW, 38, 19); ctx.fill();
                 ctx.fillStyle = '#fff';
-                ctx.font = '800 24px "PingFang SC",sans-serif';
-                ctx.fillText('🎉 全收集达成 · 夹网管之王 🎉', W / 2, 1084);
+                ctx.font = '800 22px "PingFang SC",sans-serif';
+                ctx.fillText('🎉 全收集达成 · 臻辉夹王 🎉', W / 2, 1114);
             }
             ctx.fillStyle = INK;
-            ctx.font = '700 28px "PingFang SC",sans-serif';
-            ctx.fillText(`已集齐 ${n} / ${total}`, W / 2, by - 24);
+            ctx.font = '700 26px "PingFang SC",sans-serif';
+            ctx.fillText(`已集齐 ${n} / ${total}`, W / 2, by - 22);
             ctx.fillStyle = 'rgba(0,0,0,.08)';
-            rr(ctx, bx, by, barW, bh, 11); ctx.fill();
+            rr(ctx, bx, by, barW, bh, 9); ctx.fill();
             if (n > 0) {
                 const fg = ctx.createLinearGradient(bx, 0, bx + barW, 0);
                 fg.addColorStop(0, '#d4af37'); fg.addColorStop(1, '#e0574b');
                 ctx.fillStyle = fg;
-                rr(ctx, bx, by, barW * (n / total), bh, 11); ctx.fill();
+                rr(ctx, bx, by, barW * (n / total), bh, 9); ctx.fill();
             }
             ctx.strokeStyle = 'rgba(176,141,63,.25)';
             ctx.lineWidth = 1;
@@ -2809,12 +2820,12 @@
             ctx.beginPath(); ctx.moveTo(120, 1212); ctx.lineTo(W - 120, 1212); ctx.stroke();
             ctx.fillStyle = 'rgba(138,122,104,.8)';
             ctx.font = '18px "PingFang SC",sans-serif';
-            ctx.fillText('© 臻辉班 ｜ 抓网管机 · 快乐出品', W / 2, 1232);
+            ctx.fillText('© 臻辉班 ｜ 抓娃娃机 · 快乐出品', W / 2, 1232);
 
             const dataUrl = canvas.toDataURL('image/png');
             const a = document.createElement('a');
             a.href = dataUrl;
-            a.download = `抓网管机战利品卡_${dateStr}.png`;
+            a.download = `抓娃娃机战利品卡_${dateStr}.png`;
             document.body.appendChild(a);
             a.click();
             a.remove();
@@ -2872,7 +2883,7 @@
         });
 
         setTimeout(maybeShowMobileGuide, 1100);
-        setTimeout(() => { flashHint('拖动左侧摇杆 · 对准网管按「抓」', 3200); }, 900);
+        setTimeout(() => { flashHint('拖动左侧摇杆 · 对准娃娃按「抓」', 3200); }, 900);
         setLed('READY · 欢迎光临');
     </script>
 </body>
