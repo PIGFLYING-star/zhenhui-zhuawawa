@@ -2,8 +2,15 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>抓网管机 · Claw Machine</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#07090e">
+    <meta name="description" content="臻辉班 2028 · 抓网管机：一台有黄铜、玻璃和深夜灯光的抓娃娃机。">
+    <meta property="og:title" content="抓网管机 · 臻辉班 2028">
+    <meta property="og:description" content="深夜街机 × 黄铜玻璃。8 位网管，等你来夹。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="screenshot.png">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23090b10' stroke='%23d7b46d' stroke-width='2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23d7b46d'%3E%E8%87%BB%3C/text%3E%3C/svg%3E">
+    <title>抓网管机 · 臻辉班 2028</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         :root {
@@ -648,104 +655,1079 @@
         @media (hover: none), (pointer: coarse) {
             .move-btn, .grab-btn, .coin-slot { cursor: default; }
         }
+        /* ============================================================
+           2028 / MIDNIGHT ARCADE THEME
+           深夜街机 × 黄铜玻璃
+           ============================================================ */
+        :root {
+            --red: #e25a42;
+            --red-dark: #a9362a;
+            --teal: #69c9c1;
+            --teal-dark: #2e7e79;
+            --gold: #d7b46d;
+            --gold-deep: #a77c35;
+            --cream: #f4e9d6;
+            --ink: #eee3cf;
+            --muted: #9d907c;
+            --case-h: clamp(330px, 40vh, 460px);
+            --bg: #07090e;
+            --panel: #10141b;
+            --panel-2: #0b0f15;
+            --line: rgba(215, 180, 109, .20);
+            --line-soft: rgba(255, 255, 255, .08);
+            --display: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+            --mono: "SFMono-Regular", "Cascadia Mono", "Roboto Mono", "Courier New", monospace;
+        }
+
+        html, body { height: auto; }
+        body {
+            min-height: 100svh;
+            padding: 0;
+            color: var(--cream);
+            background:
+                radial-gradient(1100px 620px at 16% -12%, rgba(198, 137, 66, .14), transparent 62%),
+                radial-gradient(900px 600px at 90% 22%, rgba(48, 130, 128, .11), transparent 62%),
+                linear-gradient(180deg, #080b11 0%, #06080c 56%, #090b10 100%);
+            font-family: "Inter", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255,255,255,.024) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.024) 1px, transparent 1px);
+            background-size: 54px 54px;
+            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 38%, #000 0%, transparent 78%);
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 38%, #000 0%, transparent 78%);
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: .035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+        .ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .ambient-glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .18; }
+        .ambient-amber { width: 44vw; height: 44vw; min-width: 360px; min-height: 360px; background: #c8873d; top: -18%; left: 4%; }
+        .ambient-teal { width: 36vw; height: 36vw; min-width: 300px; min-height: 300px; background: #2e8b87; right: -10%; bottom: 2%; opacity: .12; }
+        .ambient-ring {
+            position: absolute; width: 760px; height: 760px; left: 50%; top: 46%;
+            transform: translate(-50%, -50%); border-radius: 50%;
+            border: 1px solid rgba(215,180,109,.08);
+            box-shadow: 0 0 0 90px rgba(215,180,109,.025), 0 0 0 180px rgba(215,180,109,.015);
+        }
+        .bg-blob, .page-watermark { display: none !important; }
+
+        /* ---------- top bar ---------- */
+        .topbar {
+            position: relative;
+            z-index: 20;
+            width: min(1240px, calc(100% - 56px));
+            margin: 0 auto;
+            padding: 18px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .brand-mark {
+            width: 48px; height: 48px; flex: 0 0 auto;
+            display: grid; place-items: center;
+            border: 1px solid rgba(215,180,109,.58);
+            border-radius: 50%;
+            color: var(--gold);
+            background: radial-gradient(circle at 35% 28%, rgba(215,180,109,.18), rgba(8,10,14,.8) 66%);
+            box-shadow: 0 0 0 4px rgba(215,180,109,.045), inset 0 0 18px rgba(215,180,109,.08);
+            font: 500 22px/1 var(--display);
+        }
+        .brand-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+        .brand-kicker, .online-status, .rail-kicker, .arcade-heading, .cabinet-meta,
+        .collection-note, .rail-note, .steps b, .rail-signature {
+            font-family: var(--mono);
+            text-transform: uppercase;
+        }
+        .brand-kicker {
+            color: var(--gold);
+            font-size: 8px;
+            letter-spacing: .22em;
+            opacity: .8;
+            white-space: nowrap;
+        }
+        .brand-name {
+            color: var(--cream);
+            font: 500 25px/1.05 var(--display);
+            letter-spacing: .10em;
+            white-space: nowrap;
+        }
+        .brand-name em {
+            margin-left: 9px;
+            color: var(--muted);
+            font: 400 9px/1 var(--mono);
+            font-style: normal;
+            letter-spacing: .18em;
+            vertical-align: 2px;
+        }
+        .topbar-actions { display: flex; align-items: center; gap: 15px; }
+        .online-status {
+            display: inline-flex; align-items: center; gap: 7px;
+            color: rgba(238,227,207,.42);
+            font-size: 8px;
+            letter-spacing: .18em;
+            white-space: nowrap;
+        }
+        .online-status i {
+            width: 5px; height: 5px; border-radius: 50%;
+            background: #72c7a5;
+            box-shadow: 0 0 9px rgba(114,199,165,.8);
+        }
+        .sound-toggle {
+            position: static !important;
+            width: 40px !important; height: 40px !important;
+            border: 1px solid var(--line) !important;
+            background: rgba(16,20,27,.7) !important;
+            box-shadow: none !important;
+            color: var(--gold);
+        }
+        .sound-toggle:hover { transform: none; border-color: rgba(215,180,109,.48) !important; }
+        .sound-toggle svg { width: 18px !important; height: 18px !important; fill: var(--gold) !important; }
+        .mobile-collection-btn {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            min-height: 36px;
+            padding: 9px 14px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--cream);
+            background: rgba(16,20,27,.78);
+            font-size: 11.5px;
+            cursor: pointer;
+        }
+        .mobile-collection-btn b { color: var(--gold); font-family: var(--mono); font-size: 11px; font-weight: 500; }
+        .mobile-statusbar, .mobile-guide { display: none; }
+
+        /* ---------- shell ---------- */
+        .app-shell {
+            position: relative;
+            z-index: 2;
+            width: min(1240px, calc(100% - 56px));
+            margin: 0 auto;
+            padding: 18px 0 40px;
+        }
+        .arcade-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 0 10px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--line-soft);
+            color: rgba(238,227,207,.34);
+            font-size: 8px;
+            letter-spacing: .24em;
+        }
+        .arcade-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.38fr) minmax(320px, .72fr);
+            gap: clamp(28px, 4vw, 58px);
+            align-items: start;
+        }
+        .cabinet-column { min-width: 0; }
+        .cabinet-meta {
+            display: flex;
+            justify-content: space-between;
+            width: min(620px, 100%);
+            margin: 0 auto 8px;
+            color: rgba(215,180,109,.55);
+            font-size: 8px;
+            letter-spacing: .15em;
+        }
+        .stage {
+            max-width: none;
+            width: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        .machine {
+            width: 100%;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+        .machine::after {
+            background: radial-gradient(ellipse at center, rgba(0,0,0,.72) 0%, transparent 68%);
+            height: 30px;
+        }
+
+        /* ---------- cabinet ---------- */
+        .machine-top {
+            padding: 15px 22px 12px;
+            border: 1px solid rgba(215,180,109,.34);
+            border-bottom: 0;
+            border-radius: 18px 18px 0 0;
+            background:
+                linear-gradient(180deg, rgba(53,44,31,.96), rgba(17,16,14,.98)),
+                radial-gradient(ellipse at 50% 0, rgba(215,180,109,.20), transparent 62%);
+            box-shadow: inset 0 1px 0 rgba(255,245,220,.14), 0 18px 40px rgba(0,0,0,.42);
+        }
+        .machine-top::before {
+            top: 7px; left: 18px; right: 18px; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(215,180,109,.75), transparent);
+        }
+        .machine-top::after {
+            left: 28%; right: 28%; bottom: 4px; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(215,180,109,.6), transparent);
+            box-shadow: 0 0 10px rgba(215,180,109,.25);
+        }
+        .lights { gap: 12px; margin-bottom: 9px; }
+        .light-dot {
+            width: 5px; height: 5px;
+            background: #f3d89d;
+            box-shadow: 0 0 8px rgba(243,216,157,.9), 0 0 2px #fff4d2;
+        }
+        .sign { color: var(--cream); text-shadow: 0 2px 18px rgba(215,180,109,.22); }
+        .sign .cn {
+            font: 500 37px/1 var(--display);
+            letter-spacing: .18em;
+            text-indent: .18em;
+        }
+        .sign .en {
+            margin-top: 4px;
+            color: var(--gold);
+            font: 400 8px/1 var(--mono);
+            letter-spacing: .40em;
+            opacity: .85;
+        }
+        .led-display {
+            margin: 11px auto 0;
+            width: min(420px, 100%);
+            padding: 7px 12px;
+            border: 1px solid rgba(105,201,193,.22);
+            border-radius: 5px;
+            color: #8dd9c4;
+            background: #080c0d;
+            font: 400 10px/1.4 var(--mono);
+            letter-spacing: .12em;
+            text-shadow: 0 0 12px rgba(105,201,193,.35);
+            box-shadow: inset 0 2px 8px rgba(0,0,0,.85);
+        }
+        .led-display.warn { color: #e4b583; border-color: rgba(228,181,131,.30); text-shadow: 0 0 12px rgba(228,181,131,.25); }
+        .screw { width: 8px; height: 8px; background: radial-gradient(circle at 35% 30%, #e9dcc4, #8e7b5e 55%, #3e3528 100%); opacity: .8; }
+        .screw::after { width: 6px; background: #2a251d; }
+
+        .machine-body {
+            padding: 12px 14px 14px;
+            border: 1px solid rgba(215,180,109,.34);
+            border-top: 0;
+            border-radius: 0 0 18px 18px;
+            background:
+                linear-gradient(180deg, rgba(28,26,23,.98), rgba(11,12,13,.99)),
+                radial-gradient(circle at 50% 0, rgba(215,180,109,.10), transparent 54%);
+            box-shadow: inset 0 2px 0 rgba(255,245,220,.06), 0 26px 60px rgba(0,0,0,.36);
+        }
+        .glass-case {
+            height: var(--case-h);
+            border: 1px solid rgba(215,180,109,.30);
+            border-radius: 10px;
+            background: linear-gradient(180deg, rgba(46,83,88,.12), rgba(7,10,13,.3));
+            box-shadow:
+                inset 0 0 0 1px rgba(255,255,255,.035),
+                inset 0 12px 34px rgba(0,0,0,.32),
+                0 0 0 1px rgba(0,0,0,.5);
+        }
+        .glass-case::before {
+            left: -20%; width: 34%;
+            background: linear-gradient(105deg, transparent 0%, rgba(255,246,225,.12) 42%, rgba(255,246,225,.04) 62%, transparent 100%);
+            transform: skewX(-10deg);
+            opacity: .85;
+        }
+        .case-back {
+            background:
+                radial-gradient(ellipse at 50% 105%, rgba(213,164,89,.26) 0%, transparent 54%),
+                radial-gradient(circle at 18% 24%, rgba(213,164,89,.13), transparent 34%),
+                radial-gradient(circle at 82% 28%, rgba(49,130,128,.12), transparent 34%),
+                linear-gradient(180deg, #0d1218 0%, #090d12 62%, #0a0c0f 100%);
+        }
+        .case-back::before {
+            content: "";
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            top: 68%;
+            height: 1px;
+            z-index: 0;
+            background: linear-gradient(90deg, transparent, rgba(215,180,109,.30) 20%, rgba(215,180,109,.30) 80%, transparent);
+            box-shadow: 0 8px 18px rgba(215,180,109,.06);
+        }
+        .case-back::after {
+            height: 48px;
+            background: linear-gradient(180deg, transparent 0%, rgba(164,119,53,.10) 55%, rgba(164,119,53,.22) 100%);
+            border-top: 1px solid rgba(215,180,109,.10);
+        }
+        .glass-case::after {
+            height: 14px;
+            background: linear-gradient(180deg, transparent, rgba(0,0,0,.30));
+            border-top: 1px solid rgba(215,180,109,.12);
+        }
+        .claw-rail {
+            height: 3px;
+            background: linear-gradient(180deg, #7b6849, #d7c39b 48%, #6f5c3f);
+            box-shadow: 0 1px 2px rgba(0,0,0,.6);
+        }
+        .claw-cable { width: 1px; background: linear-gradient(180deg, #7d6c51, #d6c39b); }
+        .claw-head {
+            background: linear-gradient(180deg, #e9dfcd, #786b57);
+            box-shadow: 0 2px 4px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.5);
+        }
+        .claw-collar { background: linear-gradient(180deg, #e7d7b8, #7f6d4f); }
+        .arm {
+            background: linear-gradient(180deg, #d8cbb5 0%, #8a7a61 55%, #4f4739 100%);
+            box-shadow: inset 1px 0 0 rgba(255,255,255,.25), inset -1px 0 0 rgba(0,0,0,.25);
+        }
+        .arm::after { background: linear-gradient(180deg, #77684f, #3e372c); }
+        .get-chute {
+            width: 26px;
+            right: 7px;
+            background: linear-gradient(180deg, #0a0b0c, #18140f);
+            border-left: 1px solid rgba(215,180,109,.15);
+            box-shadow: inset 2px 0 8px rgba(0,0,0,.85);
+        }
+        .get-chute .get-text { color: rgba(215,180,109,.42); font: 500 10px/1 var(--mono); }
+        .get-chute .get-text span { color: var(--gold); }
+        .get-chute::before { color: rgba(215,180,109,.28); }
+        .prize { filter: drop-shadow(0 6px 9px rgba(0,0,0,.55)); }
+        .prize img { width: 54px; height: 54px; filter: saturate(.92) contrast(1.04); }
+        .prize::after {
+            content: "";
+            position: absolute; left: 50%; bottom: 2px;
+            width: 46px; height: 10px; transform: translateX(-50%);
+            border-radius: 50%;
+            background: radial-gradient(ellipse, rgba(215,180,109,.28), transparent 68%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .prize[data-rarity="rare"] { filter: drop-shadow(0 6px 9px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(92,177,208,.55)); }
+        .prize[data-rarity="legendary"] { filter: drop-shadow(0 6px 9px rgba(0,0,0,.5)) drop-shadow(0 0 15px rgba(215,180,109,.85)); }
+
+        /* ---------- control deck ---------- */
+        .console {
+            margin-top: 9px;
+            padding: 11px 14px;
+            gap: 14px;
+            border: 1px solid rgba(215,180,109,.24);
+            border-radius: 11px;
+            background:
+                linear-gradient(180deg, rgba(31,31,31,.96), rgba(12,13,15,.99)),
+                radial-gradient(circle at 50% 0, rgba(215,180,109,.10), transparent 60%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 8px 18px rgba(0,0,0,.28);
+        }
+        .coin-box { width: 64px; gap: 5px; }
+        .coin-count {
+            color: var(--gold);
+            background: #0b0d0f;
+            border: 1px solid rgba(215,180,109,.18);
+            border-radius: 6px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,.6);
+            font: 500 10px/1.2 var(--mono);
+        }
+        .coin-slot {
+            width: 46px; height: 22px;
+            border: 1px solid rgba(215,180,109,.25);
+            background: linear-gradient(180deg, #2a241a, #0c0b09);
+            box-shadow: inset 0 3px 6px rgba(0,0,0,.7);
+        }
+        .coin-slot .slot-label { font: 500 8px/1 var(--mono); letter-spacing: .12em; color: rgba(215,180,109,.7); }
+        .coin-slot.active { background: linear-gradient(180deg, #d7b46d, #8c642a); animation: slotPulse 1.2s ease-in-out infinite; }
+        .coin-slot.active .slot-label { color: #21190d; }
+        .ctrl-btns { gap: 18px; }
+        .joystick { width: 88px; height: 88px; }
+        .joystick-ring {
+            background: linear-gradient(160deg, #a28a63 0%, #4c4232 32%, #1c1a16 70%, #6e5a3c 100%);
+            box-shadow: 0 8px 18px rgba(0,0,0,.55), inset 0 1px 1px rgba(255,245,220,.24);
+        }
+        .joystick-well { width: 55px; height: 55px; background: radial-gradient(circle at 50% 38%, #28241c, #090a0b 72%); }
+        .joystick-shaft { background: linear-gradient(90deg, #3c3427, #8b7654 25%, #c4ab82 50%, #7c6749 75%, #352e23); }
+        .joystick-knob {
+            width: 40px; height: 40px;
+            background: radial-gradient(circle at 32% 28%, #9ee6df 0%, #5bc4bb 30%, #2d8780 66%, #174b48 100%);
+            box-shadow: 0 5px 0 #143f3c, 0 9px 16px rgba(0,0,0,.5), inset 0 2px 3px rgba(255,255,255,.4);
+        }
+        .grab-btn {
+            width: 88px; height: 88px;
+            color: #fff3df;
+            background: radial-gradient(circle at 34% 26%, #fa8a70 0%, #dd5b43 52%, #8f2c22 100%);
+            border: 1px solid rgba(255,214,170,.28);
+            box-shadow: 0 6px 0 #5f211a, 0 11px 20px rgba(0,0,0,.42), inset 0 2px 3px rgba(255,255,255,.28);
+            font: 500 23px/1 var(--display);
+            letter-spacing: .16em;
+            text-indent: .16em;
+        }
+        .grab-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 #5f211a, 0 4px 10px rgba(0,0,0,.35); }
+
+        /* ---------- side rail ---------- */
+        .side-rail { position: sticky; top: 26px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+        .rail-card {
+            position: relative;
+            padding: 20px;
+            border: 1px solid var(--line-soft);
+            border-radius: 16px;
+            background:
+                linear-gradient(160deg, rgba(24,28,35,.72), rgba(10,13,18,.86)),
+                linear-gradient(180deg, rgba(215,180,109,.035), transparent 40%);
+            box-shadow: 0 24px 60px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.04);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+        .rail-kicker {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            color: rgba(215,180,109,.62);
+            font-size: 8px;
+            letter-spacing: .18em;
+        }
+        .collection { margin: 0; padding: 20px; border-radius: 16px; }
+        .collection .rail-kicker { margin-bottom: 10px; }
+        .collection-head { margin-bottom: 10px; align-items: center; }
+        .collection-title {
+            color: var(--cream);
+            font: 500 18px/1.15 var(--display);
+            letter-spacing: .08em;
+            font-weight: 500;
+        }
+        .collection-title .c-count { color: var(--gold); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; }
+        .collection-actions { display: flex; align-items: center; gap: 8px; }
+        .card-btn {
+            width: 34px; height: 34px;
+            color: #19140c;
+            background: linear-gradient(160deg, #e2c586, #a77c35);
+            box-shadow: 0 4px 12px rgba(0,0,0,.24);
+        }
+        .card-btn:active { transform: translateY(1px); box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+        .collection-close { display: none; }
+        .progress-track {
+            height: 3px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            background: rgba(255,255,255,.07);
+            box-shadow: none;
+        }
+        .progress-fill {
+            border-radius: 4px;
+            background: linear-gradient(90deg, #9c7a3d, #eed49a);
+            box-shadow: 0 0 12px rgba(215,180,109,.28);
+        }
+        .shelf {
+            min-height: 120px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-content: start;
+            gap: 8px;
+            padding: 10px;
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 10px;
+            background: rgba(4,6,9,.28);
+            overflow-y: auto;
+            max-height: 340px;
+        }
+        .shelf .empty-tip { grid-column: 1 / -1; color: rgba(238,227,207,.34); font-size: 12px; line-height: 1.8; }
+        .shelf-item {
+            display: grid;
+            grid-template-columns: 44px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            padding: 7px;
+            border: 1px solid rgba(215,180,109,.14);
+            border-radius: 8px;
+            background: rgba(255,255,255,.035);
+            box-shadow: none;
+            animation: popIn .4s cubic-bezier(.34,1.56,.64,1);
+        }
+        .si-thumb {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid rgba(215,180,109,.14);
+            border-radius: 7px;
+            background: radial-gradient(circle at 50% 44%, rgba(215,180,109,.12), rgba(0,0,0,.18));
+        }
+        .shelf-item .si-img {
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+        }
+        .si-meta { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .si-meta b { overflow: hidden; color: var(--cream); font-size: 10px; font-weight: 500; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+        .si-meta small { overflow: hidden; color: rgba(238,227,207,.36); font-family: var(--mono); font-size: 7px; letter-spacing: .05em; text-overflow: ellipsis; white-space: nowrap; }
+        .shelf-item .si-count { color: var(--gold); font-family: var(--mono); font-size: 10px; }
+        .shelf-item.is-locked { opacity: .52; }
+        .shelf-item.is-locked .si-thumb { border-style: dashed; border-color: rgba(215,180,109,.20); }
+        .si-lock { color: rgba(215,180,109,.55); font: 500 18px/1 var(--display); }
+        .collection-note { margin-top: 12px; color: rgba(238,227,207,.30); font-size: 8px; letter-spacing: .08em; line-height: 1.8; }
+        .full-badge {
+            margin-top: 12px;
+            color: #1b150b;
+            background: linear-gradient(90deg, #9c7a3d, #e4c78b, #9c7a3d);
+            font-family: var(--display);
+            font-weight: 500;
+            letter-spacing: .08em;
+            box-shadow: 0 8px 24px rgba(164,124,53,.18);
+        }
+        .howto .rail-kicker { margin-bottom: 13px; }
+        .steps { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+        .steps li { display: grid; grid-template-columns: 25px minmax(0, 1fr); gap: 9px; align-items: start; }
+        .steps b { color: var(--gold); font-size: 9px; font-weight: 500; letter-spacing: .06em; padding-top: 2px; }
+        .steps span { color: rgba(238,227,207,.65); font-size: 11px; line-height: 1.7; }
+        .rail-note { margin-top: 14px; color: rgba(238,227,207,.30); font-size: 8px; line-height: 1.8; letter-spacing: .06em; }
+        .rail-signature {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 0 4px;
+            color: rgba(215,180,109,.38);
+            font-size: 7px;
+            letter-spacing: .16em;
+        }
+
+        /* ---------- overlays / misc ---------- */
+        .hint-text {
+            top: 92px;
+            border: 1px solid rgba(215,180,109,.24);
+            border-radius: 4px;
+            color: var(--gold);
+            background: rgba(12,15,20,.88);
+            box-shadow: 0 12px 30px rgba(0,0,0,.3);
+            font: 400 9px/1.4 var(--mono);
+            letter-spacing: .10em;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .collection-backdrop { display: none; }
+        .celebrate-overlay {
+            background: radial-gradient(ellipse at center, rgba(49,35,18,.60) 0%, rgba(4,6,9,.94) 100%);
+        }
+        .celebrate-modal {
+            color: var(--cream);
+            background:
+                radial-gradient(ellipse at 50% 0, rgba(215,180,109,.14), transparent 55%),
+                linear-gradient(160deg, #181a1d, #0b0d10);
+            border: 1px solid rgba(215,180,109,.42);
+            box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 30px 80px rgba(0,0,0,.58);
+        }
+        .celebrate-title { color: var(--gold); background: linear-gradient(180deg, #f0d9a6, #a77c35); -webkit-background-clip: text; background-clip: text; }
+        .celebrate-sub { color: rgba(238,227,207,.62); }
+        .celebrate-prizes { background: rgba(255,255,255,.035); border-color: rgba(215,180,109,.18); }
+        .celebrate-close {
+            color: #1b150b;
+            background: linear-gradient(180deg, #e4c78b, #a77c35);
+            box-shadow: 0 4px 0 #6f4e1f, 0 10px 22px rgba(0,0,0,.24);
+            font-family: var(--display);
+        }
+        .flying-prize img { filter: drop-shadow(0 8px 8px rgba(0,0,0,.45)); }
+
+        /* ---------- tablet / phone: one-screen cabinet + collection sheet ---------- */
+        @media (max-width: 1023px) {
+            html, body { height: 100%; }
+            body {
+                height: 100vh;
+                height: 100svh;
+                height: var(--app-height, 100svh);
+                overflow: hidden;
+                padding: 0;
+            }
+            .topbar {
+                width: 100%;
+                height: 58px;
+                padding: 9px 12px 0;
+                gap: 10px;
+            }
+            .brand { gap: 9px; }
+            .brand-mark { width: 34px; height: 34px; font-size: 16px; }
+            .brand-kicker { font-size: 6.5px; letter-spacing: .14em; }
+            .brand-name { font-size: 18px; letter-spacing: .06em; }
+            .brand-name em { display: none; }
+            .topbar-actions { gap: 8px; }
+            .online-status { display: none; }
+            .sound-toggle { width: 34px !important; height: 34px !important; }
+            .sound-toggle svg { width: 16px !important; height: 16px !important; }
+            .mobile-collection-btn { display: inline-flex; min-height: 38px; padding: 9px 14px; font-size: 11.5px; }
+            .app-shell {
+                width: 100%;
+                height: calc(100vh - 58px);
+                height: calc(100svh - 58px);
+                height: calc(var(--app-height, 100svh) - 58px);
+                padding: 4px 10px max(7px, env(safe-area-inset-bottom));
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                z-index: auto;
+            }
+            .arcade-heading { display: none; }
+            .arcade-layout { display: block; flex: 1; min-height: 0; }
+            .cabinet-column { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+            .cabinet-meta { display: none; }
+            .stage {
+                flex: 1;
+                min-height: 0;
+                height: auto;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+            }
+            .machine {
+                width: 100%;
+                max-width: 560px;
+                flex: 0 0 auto;
+            }
+            .machine-top { padding: 8px 12px 7px; border-radius: 14px 14px 0 0; }
+            .machine-top::before { left: 14px; right: 14px; top: 5px; }
+            .lights { gap: 8px; margin-bottom: 4px; }
+            .light-dot { width: 3.5px; height: 3.5px; }
+            .sign .cn { font-size: 23px; letter-spacing: .13em; }
+            .sign .en { margin-top: 2px; font-size: 6.5px; letter-spacing: .30em; }
+            .led-display { margin-top: 6px; padding: 5px 8px; font-size: 8px; }
+            .screw { width: 7px; height: 7px; }
+            .machine-body { padding: 8px 9px 9px; border-radius: 0 0 14px 14px; }
+            .glass-case { height: clamp(300px, 54dvh, 460px); border-radius: 7px; }
+            .prize img { width: 43px; height: 43px; }
+            .prize::after { width: 38px; height: 8px; }
+            .console { margin-top: 7px; padding: 7px 9px; gap: 8px; border-radius: 9px; }
+            .coin-box { width: 51px; gap: 3px; }
+            .coin-count { font-size: 9px; padding: 2px 6px; }
+            .coin-slot { width: 42px; height: 19px; }
+            .coin-slot .slot-label { font-size: 7px; }
+            .ctrl-btns { gap: 12px; }
+            .joystick { width: 68px; height: 68px; }
+            .joystick-ring { box-shadow: 0 5px 12px rgba(0,0,0,.55), inset 0 1px 1px rgba(255,245,220,.2); }
+            .joystick-well { width: 43px; height: 43px; }
+            .joystick-shaft { width: 9px; height: 17px; }
+            .joystick-knob { width: 32px; height: 32px; }
+            .grab-btn { width: 68px; height: 68px; font-size: 18px; border-radius: 50%; }
+            .side-rail { display: contents; }
+            .howto, .rail-signature { display: none; }
+            .collection {
+                position: fixed;
+                z-index: 400;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                margin: 0;
+                max-height: 78dvh;
+                padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+                border: 1px solid rgba(215,180,109,.30);
+                border-bottom: 0;
+                border-radius: 22px 22px 0 0;
+                background:
+                    radial-gradient(ellipse at 50% 0, rgba(215,180,109,.10), transparent 48%),
+                    linear-gradient(160deg, #15181e, #080a0d);
+                box-shadow: 0 -24px 60px rgba(0,0,0,.55);
+                transform: translateY(108%);
+                pointer-events: none;
+                transition: transform .34s cubic-bezier(.22,.61,.36,1);
+                overflow-y: auto;
+                display: flex;
+                flex-direction: column;
+                flex: 0 0 auto;
+                backdrop-filter: none;
+            }
+            body.collection-open .collection { transform: translateY(0); pointer-events: auto; }
+            .collection .rail-kicker { display: none; }
+            .collection-head { margin-bottom: 10px; }
+            .collection-close {
+                display: grid;
+                place-items: center;
+                width: 34px; height: 34px;
+                padding: 0;
+                border: 1px solid rgba(215,180,109,.2);
+                border-radius: 50%;
+                color: var(--gold);
+                background: rgba(255,255,255,.03);
+                font: 300 22px/1 Georgia, serif;
+                cursor: pointer;
+            }
+            .shelf { flex: 0 0 auto; max-height: 44dvh; min-height: 100px; }
+            .collection-backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 390;
+                opacity: 0;
+                pointer-events: none;
+                background: rgba(2,4,7,.66);
+                backdrop-filter: blur(5px);
+                -webkit-backdrop-filter: blur(5px);
+                transition: opacity .28s ease;
+            }
+            body.collection-open .collection-backdrop { opacity: 1; pointer-events: auto; }
+            .hint-text { top: 66px; font-size: 8px; padding: 5px 10px; max-width: calc(100vw - 24px); white-space: normal; text-align: center; }
+            .celebrate-modal { width: min(88vw, 380px); padding: 32px 22px 26px; }
+            .arcade-heading, .cabinet-meta, .page-watermark { display: none; }
+
+            .mobile-statusbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                flex: 0 0 auto;
+                height: 24px;
+                margin-top: 2px;
+                padding: 0 4px;
+                border-top: 1px solid rgba(215,180,109,.12);
+                color: rgba(238,227,207,.34);
+                font-family: var(--mono);
+                font-size: 7px;
+                letter-spacing: .06em;
+                white-space: nowrap;
+            }
+            .mobile-statusbar button {
+                padding: 2px 0;
+                border: 0;
+                color: var(--gold);
+                background: transparent;
+                font: inherit;
+                letter-spacing: inherit;
+                cursor: pointer;
+            }
+            .mobile-collection-btn.is-guide-target {
+                border-color: rgba(215,180,109,.9);
+                box-shadow: 0 0 0 4px rgba(215,180,109,.12), 0 0 22px rgba(215,180,109,.24);
+                animation: guideTargetPulse 1.8s ease-in-out infinite;
+            }
+            @keyframes guideTargetPulse {
+                0%, 100% { box-shadow: 0 0 0 4px rgba(215,180,109,.10), 0 0 18px rgba(215,180,109,.18); }
+                50% { box-shadow: 0 0 0 6px rgba(215,180,109,.16), 0 0 28px rgba(215,180,109,.34); }
+            }
+            .mobile-guide:not([hidden]) {
+                display: block;
+                position: fixed;
+                z-index: 350;
+                top: 100px;
+                right: 12px;
+                width: min(334px, calc(100vw - 24px));
+                padding: 16px 16px 15px;
+                border: 1px solid rgba(215,180,109,.42);
+                border-radius: 13px;
+                background:
+                    radial-gradient(ellipse at 88% 0, rgba(215,180,109,.15), transparent 45%),
+                    linear-gradient(160deg, rgba(25,27,31,.98), rgba(8,10,13,.98));
+                box-shadow: 0 20px 52px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.05);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+            }
+            .guide-arrow {
+                position: absolute;
+                top: -8px;
+                right: 30px;
+                width: 15px;
+                height: 15px;
+                transform: rotate(45deg);
+                border-left: 1px solid rgba(215,180,109,.42);
+                border-top: 1px solid rgba(215,180,109,.42);
+                background: #17191d;
+            }
+            .guide-close {
+                position: absolute;
+                top: 8px;
+                right: 8px;
+                width: 28px;
+                height: 28px;
+                border: 0;
+                border-radius: 50%;
+                color: rgba(238,227,207,.5);
+                background: transparent;
+                font: 300 20px/1 Georgia, serif;
+                cursor: pointer;
+            }
+            .guide-kicker {
+                margin-bottom: 7px;
+                color: var(--gold);
+                font-family: var(--mono);
+                font-size: 7px;
+                letter-spacing: .15em;
+            }
+            .guide-title {
+                margin: 0 0 7px;
+                color: var(--cream);
+                font: 500 19px/1.2 var(--display);
+                letter-spacing: .04em;
+            }
+            .guide-text {
+                margin: 0;
+                color: rgba(238,227,207,.62);
+                font-size: 11px;
+                line-height: 1.7;
+            }
+            .guide-text strong { color: var(--gold); font-weight: 500; }
+            .guide-points {
+                display: flex;
+                gap: 6px;
+                margin: 12px 0 13px;
+            }
+            .guide-points span {
+                padding: 4px 7px;
+                border: 1px solid rgba(215,180,109,.18);
+                border-radius: 4px;
+                color: rgba(238,227,207,.46);
+                font-family: var(--mono);
+                font-size: 7px;
+                letter-spacing: .03em;
+            }
+            .guide-start {
+                width: 100%;
+                padding: 10px 12px;
+                border: 1px solid rgba(215,180,109,.48);
+                border-radius: 6px;
+                color: #1a150c;
+                background: linear-gradient(180deg, #e3c88f, #a77c35);
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: .16em;
+                cursor: pointer;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .topbar { padding-left: 9px; padding-right: 9px; }
+            .brand-name { font-size: 17px; }
+            .brand-kicker { font-size: 6px; }
+            .mobile-collection-btn { min-height: 38px; padding: 9px 14px; font-size: 11.5px; }
+            .glass-case { height: clamp(290px, 48dvh, 400px); }
+            .joystick { width: 62px; height: 62px; }
+            .grab-btn { width: 62px; height: 62px; font-size: 17px; }
+            .console { gap: 6px; }
+            .coin-box { width: 46px; }
+        }
+
+        /* 横屏手机：压缩机身，保证摇杆和抓取键仍在首屏 */
+        @media (max-width: 1023px) and (max-height: 540px) {
+            .topbar { height: 44px; padding: 4px 10px 0; }
+            .brand { gap: 7px; }
+            .brand-mark { width: 28px; height: 28px; font-size: 14px; }
+            .brand-kicker { display: none; }
+            .brand-name { font-size: 16px; }
+            .sound-toggle { width: 30px !important; height: 30px !important; }
+            .sound-toggle svg { width: 14px !important; height: 14px !important; }
+            .mobile-collection-btn { padding: 5px 8px; font-size: 9px; }
+            .app-shell { height: calc(100vh - 44px); height: calc(100svh - 44px); height: calc(var(--app-height, 100svh) - 44px); padding: 2px 10px 3px; }
+            .machine { max-width: 540px; }
+            .machine-top { padding: 4px 10px 4px; }
+            .lights { display: none; }
+            .sign .cn { font-size: 18px; }
+            .sign .en { margin-top: 0; font-size: 5px; letter-spacing: .2em; }
+            .led-display { margin-top: 3px; padding: 3px 6px; font-size: 7px; }
+            .machine-body { padding: 5px 7px 6px; }
+            .glass-case { height: clamp(150px, 40dvh, 220px); }
+            .prize img { width: 34px; height: 34px; }
+            .prize::after { width: 30px; height: 7px; }
+            .console { margin-top: 4px; padding: 4px 8px; }
+            .coin-box { width: 44px; gap: 2px; }
+            .coin-count { font-size: 8px; padding: 1px 4px; }
+            .coin-slot { width: 36px; height: 16px; }
+            .coin-slot .slot-label { font-size: 6px; }
+            .joystick { width: 52px; height: 52px; }
+            .joystick-well { width: 33px; height: 33px; }
+            .joystick-knob { width: 25px; height: 25px; }
+            .joystick-shaft { width: 7px; height: 13px; }
+            .grab-btn { width: 52px; height: 52px; font-size: 15px; }
+            .hint-text { display: none; }
+            .mobile-statusbar { height: 18px; font-size: 6px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+            }
+        }
+
     </style>
 </head>
 <body>
-    <div class="page-watermark">©臻辉班 | 抓网管机 · 快乐出品</div>
-    <div class="bg-blob blob-1"></div>
-    <div class="bg-blob blob-2"></div>
-    <div class="bg-blob blob-3"></div>
+    <div class="ambient" aria-hidden="true">
+        <span class="ambient-glow ambient-amber"></span>
+        <span class="ambient-glow ambient-teal"></span>
+        <span class="ambient-grid"></span>
+        <span class="ambient-ring"></span>
+    </div>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">臻</div>
+            <div class="brand-copy">
+                <span class="brand-kicker">ZHENHUI CLASS · SINCE 2028</span>
+                <span class="brand-name">抓网管机 <em>CLAW DEPT.</em></span>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span class="online-status"><i></i> CABINET 08</span>
+            <button class="mobile-collection-btn" id="collectionToggle" type="button" aria-controls="collectionPanel" aria-expanded="false">
+                <span>战利品</span><b id="mobileCollectCount">0/8</b>
+            </button>
+            <button class="sound-toggle" id="soundToggle" title="开启/关闭音效" aria-label="开启或关闭音效">
+                <svg class="sound-on" viewBox="0 0 24 24">
+                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
+                <svg class="sound-off" viewBox="0 0 24 24">
+                    <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="app-shell">
+        <div class="arcade-heading">
+            <span>THE CLAW ARCADE</span>
+            <span>CABINET NO. 08 / 08 PIECES</span>
+        </div>
+
+        <section class="arcade-layout">
+            <div class="cabinet-column">
+                <div class="cabinet-meta">
+                    <span>MODEL / ZH-08</span>
+                    <span>1 PLAY = 1 COIN</span>
+                </div>
+                <div class="stage">
+                    <div class="machine" id="machine">
+                        <!-- 顶棚 -->
+                        <div class="machine-top">
+                            <div class="lights">
+                                <span class="light-dot"></span><span class="light-dot"></span><span class="light-dot"></span>
+                                <span class="light-dot"></span><span class="light-dot"></span><span class="light-dot"></span>
+                                <span class="light-dot"></span><span class="light-dot"></span>
+                            </div>
+                            <div class="sign">
+                                <div class="cn">抓网管机</div>
+                                <div class="en">CLAW MACHINE</div>
+                            </div>
+                            <div class="led-display" id="led">READY · 欢迎光临</div>
+                            <span class="screw s1"></span><span class="screw s2"></span>
+                            <span class="screw s3"></span><span class="screw s4"></span>
+                        </div>
+
+                        <!-- 机身 -->
+                        <div class="machine-body">
+                            <div class="glass-case" id="glassCase">
+                                <div class="case-back" id="caseBack"></div>
+
+                                <!-- 出货口 -->
+                                <div class="get-chute">
+                                    <span class="get-text"><span>G</span>ET</span>
+                                </div>
+
+                                <!-- 抓爪轨道 + 独立钢索 + 抓爪 -->
+                                <div class="claw-rail"></div>
+                                <div class="claw-cable" id="clawCable"></div>
+                                <div class="claw" id="claw">
+                                    <div class="claw-head"></div>
+                                    <div class="claw-collar"></div>
+                                    <div class="claw-arms">
+                                        <div class="arm arm-l"></div>
+                                        <div class="arm arm-m"></div>
+                                        <div class="arm arm-r"></div>
+                                    </div>
+                                    <div class="held-prize hide" id="heldPrize"></div>
+                                </div>
+
+                                <!-- 娃娃 -->
+                                <div class="prizes" id="prizes"></div>
+                            </div>
+
+                            <!-- 操控台 -->
+                            <div class="console">
+                                <div class="coin-box">
+                                    <div class="coin-count"><span class="coin-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#f2b53d" stroke="#c9941a" stroke-width="1.5"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#c9941a" stroke-width="1.2"/><text x="12" y="16" text-anchor="middle" font-size="9" font-weight="800" fill="#8a6a1a">¥</text></svg></span> × <span id="coinNum">8</span></div>
+                                    <div class="coin-slot" id="coinSlot">
+                                        <span class="slot-label" id="slotLabel">投币</span>
+                                    </div>
+                                </div>
+                                <div class="ctrl-btns">
+                                    <div class="joystick" id="joystick" aria-label="左右移动摇杆">
+                                        <div class="joystick-ring"></div>
+                                        <div class="joystick-well"></div>
+                                        <div class="joystick-shaft" id="joystickShaft"></div>
+                                        <div class="joystick-knob" id="joystickKnob"></div>
+                                    </div>
+                                    <button class="grab-btn" id="grabBtn" aria-label="抓取">抓</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="side-rail">
+                <section class="rail-card collection" id="collectionPanel">
+                    <div class="rail-kicker"><span>YOUR COLLECTION</span><span>08 PIECES</span></div>
+                    <div class="collection-head">
+                        <div class="collection-title">战利品收藏 <span class="c-count" id="collectCount">0/8</span></div>
+                        <div class="collection-actions">
+                            <button class="card-btn" id="cardBtn" title="保存战利品卡" aria-label="保存战利品卡">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                            </button>
+                            <button class="collection-close" id="collectionClose" type="button" aria-label="关闭战利品">&times;</button>
+                        </div>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" id="collectProgress"></div></div>
+                    <div class="shelf" id="shelf"><div class="empty-tip">还没有夹到网管，快去搞一下～</div></div>
+                    <div class="full-badge" id="fullBadge">🎉 全收集达成！你就是夹网管之王！ 🎉</div>
+                    <p class="collection-note">每夹到一位网管，这里就会亮起一张收藏卡。</p>
+                </section>
+
+                <section class="rail-card howto">
+                    <div class="rail-kicker"><span>HOW TO PLAY</span><span>01—03</span></div>
+                    <ol class="steps">
+                        <li><b>01</b><span>拖动左侧摇杆，瞄准你想要的网管。</span></li>
+                        <li><b>02</b><span>按下红色「抓」键，消耗 1 枚游戏币。</span></li>
+                        <li><b>03</b><span>抓到后自动出货，点亮你的收藏图鉴。</span></li>
+                    </ol>
+                    <p class="rail-note">电脑端可用 ← → 移动，空格 / 回车抓取。</p>
+                </section>
+
+                <div class="rail-signature">
+                    <span>ZHENHUI CLASS</span>
+                    <span>CLAW DEPT. / 2028</span>
+                </div>
+            </aside>
+        </section>
+
+        <div class="mobile-statusbar">
+            <span>01&nbsp; 摇杆瞄准</span>
+            <span>02&nbsp; 红色抓取</span>
+            <button type="button" id="statusCollection">战利品在右上角 ↗</button>
+        </div>
+    </main>
+
+    <div class="collection-backdrop" id="collectionBackdrop"></div>
 
     <div class="hint-text" id="hintText">拖动摇杆移动爪爪 · 对准网管按「抓」</div>
 
-    <button class="sound-toggle" id="soundToggle" title="开启/关闭音效">
-        <svg class="sound-on" viewBox="0 0 24 24">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-        </svg>
-        <svg class="sound-off" viewBox="0 0 24 24">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-        </svg>
-    </button>
-
-    <div class="stage">
-        <div class="machine" id="machine">
-            <!-- 顶棚 -->
-            <div class="machine-top">
-                <div class="lights">
-                    <span class="light-dot"></span><span class="light-dot"></span><span class="light-dot"></span>
-                    <span class="light-dot"></span><span class="light-dot"></span><span class="light-dot"></span>
-                    <span class="light-dot"></span><span class="light-dot"></span>
-                </div>
-                <div class="sign">
-                    <div class="cn">抓网管机</div>
-                    <div class="en">CLAW MACHINE</div>
-                </div>
-                <div class="led-display" id="led">READY · 欢迎光临</div>
-                <span class="screw s1"></span><span class="screw s2"></span>
-                <span class="screw s3"></span><span class="screw s4"></span>
-            </div>
-
-            <!-- 机身 -->
-            <div class="machine-body">
-                <div class="glass-case" id="glassCase">
-                    <div class="case-back" id="caseBack"></div>
-
-                    <!-- 出货口 -->
-                    <div class="get-chute">
-                        <span class="get-text"><span>G</span>ET</span>
-                    </div>
-
-                    <!-- 抓爪轨道 + 独立钢索 + 抓爪 -->
-                    <div class="claw-rail"></div>
-                    <div class="claw-cable" id="clawCable"></div>
-                    <div class="claw" id="claw">
-                        <div class="claw-head"></div>
-                        <div class="claw-collar"></div>
-                        <div class="claw-arms">
-                            <div class="arm arm-l"></div>
-                            <div class="arm arm-m"></div>
-                            <div class="arm arm-r"></div>
-                        </div>
-                        <div class="held-prize hide" id="heldPrize"></div>
-                    </div>
-
-                    <!-- 娃娃 -->
-                    <div class="prizes" id="prizes"></div>
-                </div>
-
-                <!-- 操控台 -->
-                <div class="console">
-                    <div class="coin-box">
-                        <div class="coin-count"><span class="coin-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#f2b53d" stroke="#c9941a" stroke-width="1.5"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#c9941a" stroke-width="1.2"/><text x="12" y="16" text-anchor="middle" font-size="9" font-weight="800" fill="#8a6a1a">¥</text></svg></span> × <span id="coinNum">8</span></div>
-                        <div class="coin-slot" id="coinSlot">
-                            <span class="slot-label" id="slotLabel">投币</span>
-                        </div>
-                    </div>
-                    <div class="ctrl-btns">
-                        <div class="joystick" id="joystick" aria-label="左右移动摇杆">
-                            <div class="joystick-ring"></div>
-                            <div class="joystick-well"></div>
-                            <div class="joystick-shaft" id="joystickShaft"></div>
-                            <div class="joystick-knob" id="joystickKnob"></div>
-                        </div>
-                        <button class="grab-btn" id="grabBtn" aria-label="抓取">抓</button>
-                    </div>
-                </div>
-            </div>
+    <div class="mobile-guide" id="mobileGuide" role="dialog" aria-label="新手教程" hidden>
+        <span class="guide-arrow" aria-hidden="true"></span>
+        <button class="guide-close" id="guideClose" type="button" aria-label="关闭教程">&times;</button>
+        <div class="guide-kicker">NEW PLAYER / QUICK START</div>
+        <h3 class="guide-title">先认一下这台机器</h3>
+        <p class="guide-text">右上角的「战利品」是收藏入口。拖动左侧摇杆瞄准，按红色「抓」就能开始。</p>
+        <div class="guide-points">
+            <span>01 摇杆</span><span>02 抓取</span><span>03 战利品</span>
         </div>
-
-        <!-- 战利品区 -->
-        <div class="collection">
-            <div class="collection-head">
-                <div class="collection-title">我的战利品 <span class="c-count" id="collectCount">0/8</span></div>
-                <button class="card-btn" id="cardBtn" title="保存战利品卡" aria-label="保存战利品卡">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                </button>
-            </div>
-            <div class="progress-track"><div class="progress-fill" id="collectProgress"></div></div>
-            <div class="shelf" id="shelf"><div class="empty-tip">还没有夹到网管，快去搞一下～</div></div>
-            <div class="full-badge" id="fullBadge">🎉 全收集达成！你就是夹网管之王！ 🎉</div>
-        </div>
+        <button class="guide-start" id="guideStart" type="button">开始抓</button>
     </div>
 
     <!-- 全收集庆祝大弹窗 -->
@@ -774,9 +1756,9 @@
             { id: 7, emoji: '🦊', name: '酸的网管',  rarity: 'uncommon', x: 0.60, y: 0.70 },
             { id: 8, emoji: '🌟', name: '蓝精灵网管', rarity: 'legendary', x: 0.84, y: 0.70 }
         ];
-        // 娃娃图片：把你的 PNG 放进 prizes/ 文件夹，命名为 prize-1.png ~ prize-8.png
+        // 娃娃图片：prizes/prize-1.webp ~ prize-8.webp（原始 PNG 保留在同目录作源文件）
         // 注意：用文件路径时，战利品卡下载需通过 HTTP 服务器打开（如 python3 -m http.server）
-        PRIZES.forEach(p => { p.image = `prizes/prize-${p.id}.png`; });
+        PRIZES.forEach(p => { p.image = `prizes/prize-${p.id}.webp`; });
         const PRIZE_MAP = {}; PRIZES.forEach(p => PRIZE_MAP[p.id] = p);
         const RARITY_CN = { common: '常见', uncommon: '稀有', rare: '珍贵', legendary: '传说' };
 
@@ -828,6 +1810,66 @@
         const cardBtn = document.getElementById('cardBtn');
         const hintText = document.getElementById('hintText');
         const soundToggle = document.getElementById('soundToggle');
+        const mobileCollectCount = document.getElementById('mobileCollectCount');
+        const collectionToggle = document.getElementById('collectionToggle');
+        const collectionClose = document.getElementById('collectionClose');
+        const collectionBackdrop = document.getElementById('collectionBackdrop');
+        const statusCollection = document.getElementById('statusCollection');
+        const mobileGuide = document.getElementById('mobileGuide');
+        const guideClose = document.getElementById('guideClose');
+        const guideStart = document.getElementById('guideStart');
+        const GUIDE_KEY = 'zh_claw_guide_v2';
+        const GUIDE_COOKIE = 'zh_claw_guide_seen_v2';
+
+        function setCollectionOpen(open) {
+            document.body.classList.toggle('collection-open', !!open);
+            collectionToggle.setAttribute('aria-expanded', String(!!open));
+        }
+        function guideWasSeen() {
+            try {
+                if (localStorage.getItem(GUIDE_KEY) === '1') return true;
+            } catch (error) {}
+            try {
+                return document.cookie.split(';').some((item) => item.trim() === GUIDE_COOKIE + '=1');
+            } catch (error) {
+                return false;
+            }
+        }
+        function markGuideSeen() {
+            try { localStorage.setItem(GUIDE_KEY, '1'); } catch (error) {}
+            try {
+                document.cookie = GUIDE_COOKIE + '=1; Max-Age=31536000; Path=/; SameSite=Lax';
+            } catch (error) {}
+        }
+        function dismissMobileGuide() {
+            if (!mobileGuide || mobileGuide.hidden) return;
+            mobileGuide.hidden = true;
+            collectionToggle.classList.remove('is-guide-target');
+            markGuideSeen();
+        }
+        function maybeShowMobileGuide() {
+            if (!mobileGuide || !window.matchMedia('(max-width: 1023px)').matches) return;
+            if (guideWasSeen()) return;
+            mobileGuide.hidden = false;
+            collectionToggle.classList.add('is-guide-target');
+            /*
+             * 展示过就记为已看：即使刷新页面，也不会再次弹教程。
+             * 同时写 localStorage + 一年期 first-party cookie，兼容禁用本地存储的浏览器。
+             */
+            markGuideSeen();
+        }
+        collectionToggle.addEventListener('click', () => {
+            dismissMobileGuide();
+            setCollectionOpen(!document.body.classList.contains('collection-open'));
+        });
+        collectionClose.addEventListener('click', () => setCollectionOpen(false));
+        collectionBackdrop.addEventListener('click', () => setCollectionOpen(false));
+        statusCollection.addEventListener('click', () => {
+            dismissMobileGuide();
+            setCollectionOpen(true);
+        });
+        guideClose.addEventListener('click', dismissMobileGuide);
+        guideStart.addEventListener('click', dismissMobileGuide);
 
         // ============================================
         // 音效 - Web Audio 合成（8-bit 街机风）
@@ -1136,6 +2178,16 @@
         joystick.addEventListener('pointercancel', () => joyReset());
 
         document.addEventListener('keydown', e => {
+            if (!mobileGuide.hidden && e.key === 'Escape') {
+                dismissMobileGuide();
+                return;
+            }
+            if (document.body.classList.contains('collection-open')) {
+                if (e.key === 'Escape') setCollectionOpen(false);
+                return;
+            }
+            const tag = (e.target && e.target.tagName ? e.target.tagName : '').toLowerCase();
+            if (tag === 'button' || tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'a') return;
             if (e.key === 'ArrowLeft') { keys.left = true; e.preventDefault(); }
             if (e.key === 'ArrowRight') { keys.right = true; e.preventDefault(); }
             if ((e.key === ' ' || e.key === 'Enter') && !busy) { e.preventDefault(); grab(); }
@@ -1505,22 +2557,25 @@
         // 战利品收集渲染
         // ============================================
         function updateCollection() {
-            const ids = Object.keys(caught);
             shelf.innerHTML = '';
-            if (!ids.length) {
-                shelf.innerHTML = '<div class="empty-tip">还没有夹到网管，快去搞一下～</div>';
-            } else {
-                ids.forEach(id => {
-                    const p = PRIZE_MAP[id];
-                    const item = document.createElement('div');
-                    item.className = 'shelf-item';
-                    item.title = `${p.name} · ${RARITY_CN[p.rarity]}`;
-                    item.innerHTML = `<img class="si-img" src="${p.image}" alt="${p.name}"><span class="si-count">×${caught[id]}</span>`;
-                    shelf.appendChild(item);
-                });
-            }
+            PRIZES.forEach(p => {
+                const count = Number(caught[p.id]) || 0;
+                const item = document.createElement('div');
+                item.className = 'shelf-item' + (count ? '' : ' is-locked');
+                item.dataset.rarity = p.rarity;
+                item.title = count
+                    ? `${p.name} · ${RARITY_CN[p.rarity]} · 已获得 ${count} 次`
+                    : `未解锁 · ${RARITY_CN[p.rarity]}`;
+                if (count) {
+                    item.innerHTML = `<span class="si-thumb"><img class="si-img" src="${p.image}" alt="${p.name}"></span><span class="si-meta"><b>${p.name}</b><small>${RARITY_CN[p.rarity]}</small></span><span class="si-count">×${count}</span>`;
+                } else {
+                    item.innerHTML = `<span class="si-thumb"><span class="si-lock">?</span></span><span class="si-meta"><b>未解锁</b><small>${RARITY_CN[p.rarity]}</small></span>`;
+                }
+                shelf.appendChild(item);
+            });
             const n = caughtTypes.size, total = PRIZES.length;
             collectCount.textContent = `${n}/${total}`;
+            mobileCollectCount.textContent = `${n}/${total}`;
             collectProgress.style.width = (n / total * 100) + '%';
             if (n >= total) fullBadge.style.display = 'block';
         }
@@ -1804,7 +2859,20 @@
             if (e.target.id === 'celebrateOverlay') e.currentTarget.classList.remove('show');
         });
 
-        setTimeout(() => { flashHint('拖动摇杆移动爪爪 · 对准网管按「抓」', 3200); }, 900);
+        function syncViewportHeight() {
+            document.documentElement.style.setProperty('--app-height', window.innerHeight + 'px');
+        }
+        syncViewportHeight();
+        window.addEventListener('resize', () => {
+            syncViewportHeight();
+            if (window.matchMedia('(min-width: 1024px)').matches) {
+                setCollectionOpen(false);
+                dismissMobileGuide();
+            }
+        });
+
+        setTimeout(maybeShowMobileGuide, 1100);
+        setTimeout(() => { flashHint('拖动左侧摇杆 · 对准网管按「抓」', 3200); }, 900);
         setLed('READY · 欢迎光临');
     </script>
 </body>
